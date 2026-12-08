@@ -176,6 +176,24 @@ def requirements_of(clause: dict) -> list[dict]:
             out.append({**base, "kind": "height", "system": system, "device_type": device,
                         "value": float(h.group(1)), "unit": "m AFF"})
 
+    # capacity figures a BOQ is sized by
+    devices_here = list(dict.fromkeys(k for k, _, _ in found))
+    m = re.search(r"(\d{1,4})\s*(?:calendar\s+)?days?\b[^.]{0,40}?\b(?:recording|storage|retention|archiv)"
+                  r"|(?:recording|storage|retention|archiv\w*)\b[^.]{0,40}?\b(\d{1,4})\s*days?", low)
+    if m:
+        out.append({**base, "kind": "retention_days", "system": "cctv", "device_type": None,
+                    "value": int(m.group(1) or m.group(2))})
+    m = re.search(r"(\d{1,3})\s*(?:hours?|hrs?)\b[^.]{0,30}?\bstandby|standby[^.]{0,40}?\b(\d{1,3})\s*(?:hours?|hrs?)\b", low)
+    if m:
+        out.append({**base, "kind": "standby_hours", "system": (systems or ["fire_alarm"])[0],
+                    "device_type": None, "value": int(m.group(1) or m.group(2))})
+    m = re.search(r"(\d{1,2}(?:\.\d)?)\s*%\s*(?:of\s+)?(?:\w+\s+){0,3}?spares?\b|\bspares?\b[^.]{0,40}?\b(\d{1,2}(?:\.\d)?)\s*%", low)
+    if m:
+        pct = float(m.group(1) or m.group(2))
+        for system, device in devices_here or [(s, None) for s in systems] or [(None, None)]:
+            out.append({**base, "kind": "spare_percent", "system": system, "device_type": device,
+                        "value": pct})
+
     # attributes belong to the clause's device, else its system
     attrs = vocab.attributes_in(body)
     if attrs:

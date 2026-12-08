@@ -24,8 +24,6 @@ import re
 import time
 from collections import Counter, defaultdict
 
-from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
 from pydantic import BaseModel, Field
 
 from ..cad.read_dxf import open_dxf
@@ -33,7 +31,9 @@ from ..core import (ENGINE_VERSION, Finding, InvalidInput, MissingItem, OutputFi
                     ToolResult, register, sha256)
 from ..grid.reader import ReadClientBoqInput, read_client_boq
 from . import ai, vocab
-from .drawing import DETECTORS, compare, review_drawing
+from .boq import annotate_client_boq, build_lines, safe_sheet_rows, write_workbook
+from .derive import DeriveSettings, derive
+from .drawing import DETECTORS, _status, compare, review_drawing
 from .spec import read_spec_bytes
 
 XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -48,6 +48,11 @@ class DocRef(BaseModel):
     filename: str | None = None
 
 
+class DrawingRef(DocRef):
+    floor: str | None = Field(None, description="e.g. 'Ground floor'; shown on the take-off")
+    multiplier: int = Field(1, ge=1, le=200, description="a typical floor repeated N times")
+
+
 class BoqRef(DocRef):
     sheet: str | None = None
 
@@ -55,7 +60,10 @@ class BoqRef(DocRef):
 class CheckInput(BaseModel):
     document_id: str = Field(description="the record this check is filed under")
     project_name: str = "Project"
-    drawing: DocRef | None = Field(None, description="a DXF floor plan")
+    client: str | None = None
+    reference: str | None = Field(None, description="quotation / SO number, printed on the BOQ")
+    drawing: DocRef | None = Field(None, description="one DXF floor plan (or use drawings)")
+    drawings: list[DrawingRef] = Field(default_factory=list, description="DXF floor plans, one per floor")
     specs: list[DocRef] = Field(default_factory=list, description="specification PDF/DOCX/TXT files")
     boq: BoqRef | None = Field(None, description="a client BOQ workbook")
     symbol_map: dict | None = None
@@ -65,10 +73,25 @@ class CheckInput(BaseModel):
     ai_read_specs: bool = Field(False, description="also have the configured language model read the "
                                                    "specs (SPI_AI_* on the engine); its readings are checked "
                                                    "against the clause text before use")
+    scope_systems: list[str] | None = Field(None, description="systems in the BOQ; omitted: every system found")
+    derive_items: bool = Field(True, description="add the panels, NVRs, switches, controllers, patch panels "
+                                                 "and cable the drawings do not show")
+    settings: DeriveSettings = Field(default_factory=DeriveSettings)
+    rfq_systems: list[str] | None = Field(None, description="systems to put on a supplier RFQ sheet")
     output_key: str | None = None
     output_name: str = Field("review.xlsx", pattern=r"^[\w.-]+\.xlsx$")
     markup_key: str | None = None
     markup_name: str = Field("recommended.dxf", pattern=r"^[\w.-]+\.dxf$")
+    client_boq_key: str | None = None
+    client_boq_name: str = Field("client_boq_SPI.xlsx", pattern=r"^[\w.-]+\.xlsx$")
+
+
+STANDING_EXCLUSIONS = [
+    "230 V power supply and isolators to ELV equipment (electrical contractor)",
+    "Containment (conduit, trays, trunking) unless listed in the BOQ",
+    "Civil and builder's works, core drilling, painting",
+    "Fire fighting and suppression systems",
+]
 
 
 # ---- issues -----------------------------------------------------------------
@@ -106,45 +129,81 @@ RULE_BAND_KEY = {"manual_call_point": "call_point", "sounder_strobe": "strobe", 
 
 
 @register("review.check", "review", CheckInput,
-          "Check a drawing, specifications and a client BOQ against each other and SPI's rules: "
-          "a BOQ of drawn vs recommended quantities with where and why, and every contradiction "
-          "with both sources cited")
+          "Build an ELV BOQ from drawings (one per floor), or drawings plus specs: take-off, derived "
+          "items, spec-compliant descriptions, SPI-recommended quantities with where and why, and every "
+          "contradiction between drawings, specs and the client BOQ with both sources cited")
 def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
     started = time.perf_counter()
     res = ToolResult(tool="review.check", engine_version=ENGINE_VERSION)
     if storage is None:
         raise InvalidInput("review.check needs storage to fetch the documents")
-    if not (data.drawing or data.specs or data.boq):
+    drawings = list(data.drawings) or ([DrawingRef(**data.drawing.model_dump())] if data.drawing else [])
+    if not (drawings or data.specs or data.boq):
         raise InvalidInput("Give at least a drawing, a specification or a BOQ to check.")
 
     issues: list[dict] = []
     not_checked: list[dict] = []
+    multi = len(drawings) > 1
 
-    # ---- drawing --------------------------------------------------------------
-    dr = None
+    # ---- drawings, one per floor ----------------------------------------------------
+    floors: list[dict] = []
+    takeoff: list[dict] = []
     room_lines: list[dict] = []
-    device_lines: list[dict] = []
-    drawing_name = (data.drawing.filename or data.drawing.storage_key) if data.drawing else None
-    if data.drawing:
-        dr = review_drawing(storage, data.drawing.document_id, data.drawing.storage_key,
-                            data.symbol_map, data.layers, data.device_rules, data.storey_height_m)
-        if dr["units"]["metres_per_unit"] is None:
+    per_floor_lines: list[tuple[str, int, list[dict]]] = []
+    legend: Counter = Counter()
+    legend_info: dict = {}
+    dr: dict | None = None
+    markups: list[tuple[DrawingRef, dict, str]] = []
+    for k, d in enumerate(drawings):
+        name = d.filename or d.storage_key
+        floor = d.floor or (f"Drawing {k + 1}" if multi else "Plan")
+        one = review_drawing(storage, d.document_id, d.storage_key, data.symbol_map, data.layers,
+                             data.device_rules, data.storey_height_m)
+        if one["units"]["metres_per_unit"] is None:
             res.missing.append(MissingItem(
-                field="drawing_units", record=f"document:{data.drawing.document_id}",
-                note=f"{drawing_name} has no units ($INSUNITS {dr['units']['insunits']}), so rooms "
-                     "and devices cannot be located in metres. Set the units and run again."))
-        res.missing += [MissingItem(**m) for m in dr["prototype_missing"]]
-        res.assumptions += [a for a in _assumptions(dr["prototype_assumptions"])]
-        room_lines, device_lines = compare(dr)
-        for u in dr["unmapped"]:
-            not_checked.append({"what": f"block {u['block']} on {u['layer']} ×{u['count']}",
+                field="drawing_units", record=f"document:{d.document_id}",
+                note=f"{name} has no units ($INSUNITS {one['units']['insunits']}), so rooms and devices "
+                     "cannot be located in metres. Set the units and run again."))
+        res.missing += [MissingItem(**m) for m in one["prototype_missing"]]
+        res.assumptions += [a for a in _assumptions(one["prototype_assumptions"])]
+        rl, dl = compare(one)
+        for l in rl:
+            l["floor"] = floor
+            if multi:
+                l["room"] = f"{floor} · {l['room']}"
+        room_lines += rl
+        per_floor_lines.append((floor, d.multiplier, dl))
+        _drawing_vs_rules(issues, rl, dl, name + (f" ({floor})" if multi else ""))
+        for u in one["unmapped"]:
+            not_checked.append({"what": f"{name}: block {u['block']} on {u['layer']} ×{u['count']}",
                                 "why": "not in the symbol map, so not counted"})
-        if not data.device_rules:
-            not_checked.append({"what": "SPI recommended quantities",
-                                "why": "no rules supplied, so nothing was recommended"})
-        _drawing_vs_rules(issues, room_lines, device_lines, drawing_name)
+            legend[(u["block"], u["layer"], None, None)] += u["count"]
+        rooms = {r["id"]: r for r in one["rooms"]}
+        cnt: Counter = Counter()
+        for x in one["drawn"]:
+            cnt[(x["system"], x["device_type"], x["room_id"], x["unit"])] += 1
+            legend[(x["block"], x["layer"], x["system"], x["device_type"])] += 1
+        for (system, dt, room_id, unit), c in cnt.items():
+            takeoff.append({"system": system, "device_type": dt, "unit": unit, "floor": floor, "drawing": name,
+                            "room": rooms[room_id]["name"] if room_id in rooms else None,
+                            "count": c, "multiplier": d.multiplier})
+        legend_info["map"] = one["symbol_map"]
+        floors.append({"name": floor, "multiplier": d.multiplier, "drawn": one["drawn"], "rooms": one["rooms"]})
+        # One combined view for the spec and BOQ checks: rooms keyed per floor, devices weighted.
+        tag = lambda i: f"{k}:{i}" if i else None  # noqa: E731
+        if dr is None:
+            dr = {"rooms": [], "drawn": [], "recommended": [], "symbol_map": one["symbol_map"]}
+        dr["rooms"] += [{**r, "id": tag(r["id"]), "name": f"{floor} · {r['name']}" if multi else r["name"]}
+                        for r in one["rooms"]]
+        dr["drawn"] += [{**x, "room_id": tag(x["room_id"]), "weight": d.multiplier} for x in one["drawn"]]
+        dr["recommended"] += [{**x, "room_id": tag(x["room_id"]), "weight": d.multiplier} for x in one["recommended"]]
+        if one["units"]["metres_per_unit"] and one["recommended"]:
+            markups.append((d, one, floor))
+    if drawings and not data.device_rules:
+        not_checked.append({"what": "SPI recommended quantities", "why": "no rules supplied, so nothing was recommended"})
+    device_lines = _aggregate(per_floor_lines, room_lines, multi)
 
-    # ---- specs ------------------------------------------------------------------
+    # ---- specs --------------------------------------------------------------------------
     reqs: list[dict] = []
     ai_runs: list[dict] = []
     spec_names: dict[str, str] = {}
@@ -183,10 +242,12 @@ def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
         if data.device_rules:
             _spec_vs_rules(issues, reqs, spec_names, data.device_rules)
         if dr:
-            _spec_vs_drawing(issues, not_checked, reqs, spec_names, dr, device_lines, drawing_name)
+            dname = ", ".join(d.filename or d.storage_key for d in drawings)
+            _spec_vs_drawing(issues, not_checked, reqs, spec_names, dr, device_lines, dname)
 
-    # ---- client BOQ -------------------------------------------------------------
+    # ---- client BOQ -----------------------------------------------------------------------
     boq_rows: list[dict] = []
+    br = None
     if data.boq:
         br = read_client_boq(ReadClientBoqInput(document_id=data.boq.document_id,
                                                 storage_key=data.boq.storage_key,
@@ -197,10 +258,10 @@ def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
             boq_rows.append({**row, "system": key[0] if key else None,
                              "device_type": key[1] if key else None,
                              "attributes": vocab.attributes_in(row["description"])})
-        _boq_checks(issues, not_checked, boq_rows, boq_name, dr, device_lines, drawing_name,
-                    reqs, spec_names)
+        _boq_checks(issues, not_checked, boq_rows, boq_name, dr, device_lines,
+                    ", ".join(d.filename or d.storage_key for d in drawings) or None, reqs, spec_names)
 
-    # ---- the BOQ the review produces ---------------------------------------------
+    # ---- comparison: drawn / recommended / spec / client BOQ ---------------------------------
     spec_qty = _spec_quantities(reqs)
     boq_qty: Counter = Counter()
     for r in boq_rows:
@@ -208,44 +269,84 @@ def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
             boq_qty[(r["system"], r["device_type"])] += r["quantity"]
     keys = {(l["system"], l["device_type"]) for l in device_lines} | set(spec_qty) | set(boq_qty)
     by_key = {(l["system"], l["device_type"]): l for l in device_lines}
-    boq_lines = []
+    comparison = []
     for key in sorted(keys):
         l = by_key.get(key, {})
-        boq_lines.append({
+        comparison.append({
             "system": key[0], "device_type": key[1], "description": vocab.label(key[1]).capitalize(),
-            "unit": l.get("unit", "no"),
-            "drawn": l.get("drawn") if dr else None,
-            "recommended": l.get("recommended"),
-            "spec": spec_qty.get(key),
-            "client_boq": boq_qty.get(key) if data.boq else None,
-            "status": l.get("status"),
-            "where_drawn": l.get("where_drawn", ""),
-            "where_recommended": l.get("where_recommended", ""),
+            "unit": l.get("unit", "no"), "drawn": l.get("drawn") if dr else None,
+            "recommended": l.get("recommended"), "spec": spec_qty.get(key),
+            "client_boq": boq_qty.get(key) if data.boq else None, "status": l.get("status"),
+            "where_drawn": l.get("where_drawn", ""), "where_recommended": l.get("where_recommended", ""),
             "why": l.get("why", ""),
         })
 
-    # ---- files ------------------------------------------------------------------
-    payload = _workbook(data, boq_lines, room_lines, dr, reqs, spec_names, boq_rows, issues,
-                        not_checked, drawing_name)
+    # ---- the BOQ: counted + spares + derived, in scope ---------------------------------------
+    settings, spec_vals = _settings_from_spec(data.settings, reqs, spec_names)
+    counts: Counter = Counter()
+    for t in takeoff:
+        counts[(t["system"], t["device_type"])] += t["count"] * t["multiplier"]
+    derived, derived_assumptions, rfi = derive(floors, counts, settings, spec_vals) if (data.derive_items and floors) \
+        else ([], [], [])
+    res.assumptions += derived_assumptions
+    # Each floor's prototype states the same assumed heights; list each once.
+    seen: set = set()
+    res.assumptions = [a for a in res.assumptions if not (a.key in seen or seen.add(a.key))]
+    scope = set(data.scope_systems) if data.scope_systems is not None else None
+    boq_lines, excluded = build_lines(takeoff, derived, reqs, scope)
+    if drawings and not takeoff:
+        not_checked.append({"what": "BOQ device lines", "why": "no device block on the drawings matched the symbol map"})
+    _price_info(rfi, reqs, counts)
+
+    # ---- files ---------------------------------------------------------------------------------
+    legend_rows = [{"block": b, "layer": l, "system": s_, "device_type": dt, "count": c,
+                    "mapping": (legend_info.get("map", "") + (" — generic default map, ASSUMED" if
+                                legend_info.get("map", "").startswith("Generic") else "")) if dt else
+                               "not in the symbol map — add a rule or confirm it is not a device"}
+                   for (b, l, s_, dt), c in sorted(legend.items(), key=lambda kv: (kv[0][2] or "~", kv[0][0]))]
+    meta = {"project": data.project_name, "client": data.client, "reference": data.reference,
+            "date": time.strftime("%Y-%m-%d"), "standing_exclusions": STANDING_EXCLUSIONS}
+    extra = _extra_sheets(comparison, room_lines, dr, reqs, spec_names, boq_rows, not_checked, data, drawings,
+                          issues, ai_runs)
+    payload = write_workbook(meta, boq_lines, takeoff, issues, rfi, res.assumptions, excluded, legend_rows,
+                             extra, set(data.rfq_systems) if data.rfq_systems else None)
     key = data.output_key or f"craft/review/{data.output_name}"
     storage.write(key, payload)
     res.files.append(OutputFile(name=data.output_name, mime=XLSX_MIME, storage_key=key,
                                 byte_size=len(payload), sha256=sha256(payload)))
-    if dr and dr["units"]["metres_per_unit"] and dr["recommended"]:
-        dxf = _markup(storage.read(data.drawing.storage_key), data.drawing.storage_key, dr)
-        mkey = data.markup_key or f"craft/review/{data.markup_name}"
+    for i, (d, one, floor) in enumerate(markups):
+        dxf = _markup(storage.read(d.storage_key), d.storage_key, one)
+        name = data.markup_name if i == 0 else data.markup_name.replace(".dxf", f"_{i + 1}.dxf")
+        mkey = (data.markup_key or f"craft/review/{data.markup_name}")
+        mkey = mkey if i == 0 else mkey.replace(".dxf", f"_{i + 1}.dxf")
         storage.write(mkey, dxf)
-        res.files.append(OutputFile(name=data.markup_name, mime=DXF_MIME, storage_key=mkey,
+        res.files.append(OutputFile(name=name, mime=DXF_MIME, storage_key=mkey,
                                     byte_size=len(dxf), sha256=sha256(dxf)))
+    if br is not None:
+        drawn_totals = {k: v for k, v in counts.items()}
+        notes = _client_notes(issues)
+        cb = annotate_client_boq(storage.read(data.boq.storage_key), br.outputs["sheet"], br.outputs["header_row"],
+                                 br.outputs["column_map"], boq_rows, drawn_totals, notes)
+        ckey = data.client_boq_key or f"craft/review/{data.client_boq_name}"
+        storage.write(ckey, cb)
+        res.files.append(OutputFile(name=data.client_boq_name, mime=XLSX_MIME, storage_key=ckey,
+                                    byte_size=len(cb), sha256=sha256(cb)))
 
-    counts = Counter(i["severity"] for i in issues)
+    sev = Counter(i["severity"] for i in issues)
     res.outputs = {
-        "summary": {"issues": len(issues), "review": counts["review"], "info": counts["info"],
+        "summary": {"issues": len(issues), "review": sev["review"], "info": sev["info"],
                     "rooms": len(dr["rooms"]) if dr else 0,
-                    "drawn_devices": len(dr["drawn"]) if dr else 0,
-                    "recommended_devices": len(dr["recommended"]) if dr else 0,
-                    "spec_requirements": len(reqs), "boq_rows": len(boq_rows)},
-        "boq": boq_lines,
+                    "drawn_devices": int(sum(x["weight"] for x in dr["drawn"])) if dr else 0,
+                    "recommended_devices": int(sum(x["weight"] for x in dr["recommended"])) if dr else 0,
+                    "spec_requirements": len(reqs), "boq_rows": len(boq_rows),
+                    "boq_lines": len(boq_lines), "derived_lines": len(derived), "clarifications": len(rfi),
+                    "floors": len(floors)},
+        "boq": comparison,
+        "boq_lines": boq_lines,
+        "takeoff": takeoff,
+        "derived": derived,
+        "clarifications": rfi,
+        "excluded_systems": excluded,
         "rooms": room_lines,
         "issues": issues,
         "not_checked": not_checked,
@@ -255,6 +356,8 @@ def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
         "symbol_map": dr["symbol_map"] if dr else None,
         "spec_reader": {"rules": True, "ai": ai_runs},
         "markup_layer": RECOMMEND_LAYER,
+        "floors": [{"name": f["name"], "multiplier": f["multiplier"], "devices": len(f["drawn"]),
+                    "rooms": len(f["rooms"])} for f in floors],
     }
     # Each contradiction is a finding too, so every screen that lists findings shows it.
     res.findings += [Finding(code=i["code"], severity=i["severity"], subject=i["title"],
@@ -263,6 +366,76 @@ def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
         res.status = "missing_data"
     res.duration_ms = int((time.perf_counter() - started) * 1000)
     return res
+
+
+def _aggregate(per_floor: list[tuple[str, int, list[dict]]], room_lines: list[dict], multi: bool) -> list[dict]:
+    """Device lines for the whole building: each floor's count × its multiplier."""
+    agg: dict = {}
+    for floor, mult, lines in per_floor:
+        for l in lines:
+            key = (l["system"], l["device_type"])
+            a = agg.setdefault(key, {**l, "drawn": 0, "recommended": None, "where_drawn": [],
+                                     "where_recommended": [], "why": l["why"]})
+            a["drawn"] += l["drawn"] * mult
+            if l["recommended"] is not None:
+                a["recommended"] = (a["recommended"] or 0) + l["recommended"] * mult
+            for w, src in (("where_drawn", l["where_drawn"]), ("where_recommended", l["where_recommended"])):
+                if src:
+                    a[w].append((f"{floor}{' ×' + str(mult) if mult > 1 else ''}: " if multi or mult > 1 else "") + src)
+    short: Counter = Counter()
+    for l in room_lines:
+        if l["recommended"] is not None and l["drawn"] < l["recommended"]:
+            short[(l["system"], l["device_type"])] += 1
+    out = []
+    for key, a in sorted(agg.items()):
+        has_rule = a["recommended"] is not None
+        rec = a["recommended"] or 0
+        status = _status(a["drawn"], rec, has_rule)
+        if has_rule and a["drawn"] == rec and short[key]:
+            status = f"total matches; {short[key]} room(s) short"
+        out.append({**a, "difference": (a["drawn"] - rec) if has_rule else None, "status": status,
+                    "where_drawn": " | ".join(a["where_drawn"]), "where_recommended": " | ".join(a["where_recommended"])})
+    return out
+
+
+def _settings_from_spec(s: DeriveSettings, reqs: list[dict], names: dict) -> tuple[DeriveSettings, dict]:
+    """Settings with the spec's own figures where it states them, and those figures with their clause."""
+    vals: dict = {}
+    upd: dict = {}
+    for r in reqs:
+        ref = f"{names.get(r['spec_id'], 'spec')} clause {r.get('clause') or r['location']}"
+        if r["kind"] == "retention_days" and "retention_days" not in vals:
+            vals["retention_days"] = (r["value"], ref)
+        elif r["kind"] == "standby_hours" and "standby_hours" not in vals:
+            vals["standby_hours"] = (r["value"], ref)
+        elif r["kind"] == "spare_percent" and r.get("device_type") == "patch_panel":
+            upd["scs_spare"] = r["value"] / 100
+        elif r["kind"] == "spare_percent" and r.get("device_type") == "recorder":
+            upd["nvr_spare"] = r["value"] / 100
+    return (s.model_copy(update=upd) if upd else s), vals
+
+
+def _price_info(rfi: list[dict], reqs: list[dict], counts: Counter) -> None:
+    """Facts a price needs that neither the drawing nor the spec gave."""
+    systems = {k[0] for k, v in counts.items() if v}
+    heights = {r.get("device_type") for r in reqs if r["kind"] == "height"}
+    if "cctv" in systems and not any(r["kind"] == "attribute" and r["attribute"] == "resolution" for r in reqs):
+        rfi.append({"ref": "CCTV", "issue": "Camera resolution and lens are not stated",
+                    "action": "Confirm camera types per location before selecting models."})
+    if "fire_alarm" in systems and "manual_call_point" not in heights and reqs:
+        rfi.append({"ref": "Fire alarm", "issue": "Mounting heights are not stated in the spec",
+                    "action": "Confirm, or apply the code band (call points 1.07–1.22 m AFF)."})
+
+
+def _client_notes(issues: list[dict]) -> dict[int, str]:
+    """BOQ row -> the issues that name it, for the client's own sheet."""
+    notes: dict[int, list[str]] = defaultdict(list)
+    for i in issues:
+        for src in i["sources"]:
+            if src["doc"] == "boq":
+                for n in re.findall(r"\d+", src["ref"]):
+                    notes[int(n)].append(i["title"])
+    return {k: "; ".join(dict.fromkeys(v)) for k, v in notes.items()}
 
 
 def _assumptions(rows: list[dict]):
@@ -377,7 +550,9 @@ def _spec_vs_rules(issues: list, reqs: list, names: dict, rules: dict) -> None:
 def _spec_vs_drawing(issues: list, not_checked: list, reqs: list, names: dict, dr: dict,
                      device_lines: list, drawing: str | None) -> None:
     rooms = {r["id"]: r for r in dr["rooms"]}
-    drawn_total: Counter = Counter((x["system"], x["device_type"]) for x in dr["drawn"])
+    drawn_total: Counter = Counter()
+    for x in dr["drawn"]:
+        drawn_total[(x["system"], x["device_type"])] += x.get("weight", 1)
     in_room: dict = defaultdict(Counter)
     for x in dr["drawn"]:
         in_room[x["room_id"]][x["device_type"]] += 1
@@ -494,7 +669,9 @@ def _boq_checks(issues: list, not_checked: list, rows: list, boq: str, dr: dict 
                                    if r["quantity"] is not None else r["description"][:80] for r in rs)}
 
     if dr:
-        drawn = Counter((x["system"], x["device_type"]) for x in dr["drawn"])
+        drawn: Counter = Counter()
+        for x in dr["drawn"]:
+            drawn[(x["system"], x["device_type"])] += x.get("weight", 1)
         for key in sorted(set(qty) | set(drawn)):
             if key not in rows_of:
                 _issue(issues, "DRAWING-NOT-IN-BOQ", "review",
@@ -558,88 +735,55 @@ def _boq_checks(issues: list, not_checked: list, rows: list, boq: str, dr: dict 
 
 # ---- outputs ------------------------------------------------------------------
 
-def _workbook(data, boq_lines, room_lines, dr, reqs, names, boq_rows, issues, not_checked,
-              drawing) -> bytes:
-    wb = Workbook()
-    bold = Font(bold=True)
-    head = PatternFill("solid", fgColor="1F2A24")
-    white = Font(bold=True, color="FFFFFF")
-    tones = {"review": "FCE8C3", "info": "E8EEF4"}
-
-    def sheet(title, header, rows, widths=None, tone_col=None):
-        ws = wb.create_sheet(title)
-        ws.append(header)
-        for c in ws[1]:
-            c.font, c.fill = white, head
-            c.alignment = Alignment(vertical="center", wrap_text=True)
-        for r in rows:
-            ws.append(r)
-        for i, w in enumerate(widths or [], 1):
-            ws.column_dimensions[ws.cell(row=1, column=i).column_letter].width = w
-        for row in ws.iter_rows(min_row=2):
-            for c in row:
-                c.alignment = Alignment(vertical="top", wrap_text=True)
-            if tone_col is not None and row[tone_col].value in tones:
-                for c in row:
-                    c.fill = PatternFill("solid", fgColor=tones[row[tone_col].value])
-        ws.freeze_panes = "A2"
-        return ws
-
-    ws = wb.active
-    ws.title = "Summary"
-    ws.append([f"{data.project_name} — drawing, specification and BOQ check"])
-    ws["A1"].font = Font(bold=True, size=14)
-    ws.append(["PROPOSAL — quantities read off drawings and recommended by rule; for engineer review."])
-    ws.append([])
-    ws.append(["Drawing", drawing or "—"])
-    ws.append(["Specifications", ", ".join(names.values()) or "—"])
-    ws.append(["Client BOQ", (data.boq.filename or data.boq.storage_key) if data.boq else "—"])
-    ws.append(["Issues needing review", sum(1 for i in issues if i["severity"] == "review")])
-    ws.append(["Notes", sum(1 for i in issues if i["severity"] == "info")])
-    ws.append(["Not checked", len(not_checked)])
-    ws.append(["Engine", ENGINE_VERSION])
-    for r in range(4, 11):
-        ws.cell(row=r, column=1).font = bold
-    ws.column_dimensions["A"].width = 26
-    ws.column_dimensions["B"].width = 80
-
-    sheet("BOQ", ["System", "Item", "Unit", "Drawn qty", "SPI recommended", "Spec qty", "Client BOQ qty",
-                  "Status", "Where drawn", "Where SPI recommends", "Why (rule)"],
-          [[l["system"].replace("_", " "), l["description"], l["unit"], l["drawn"], l["recommended"],
-            l["spec"], l["client_boq"], l["status"], l["where_drawn"], l["where_recommended"], l["why"]]
-           for l in boq_lines], [16, 26, 7, 10, 14, 9, 13, 20, 40, 40, 70])
-    sheet("Issues", ["Severity", "Code", "Issue", "Detail", "Action", "Sources"],
-          [[i["severity"], i["code"], i["title"], i["detail"], i["action"],
-            "\n".join(f"{s['doc']}: {s['name']} — {s['ref']}: {s['text']}" for s in i["sources"])]
-           for i in sorted(issues, key=lambda i: (i["severity"] != "review", i["code"]))],
-          [9, 26, 50, 60, 40, 80], tone_col=0)
+def _extra_sheets(comparison, room_lines, dr, reqs, names, boq_rows, not_checked, data, drawings, issues,
+                  ai_runs) -> list:
+    """The supporting sheets after the BOQ: comparison, rooms, positions, spec, client BOQ, gaps, summary."""
+    sheets = [("Comparison", ["System", "Item", "Unit", "Drawn qty", "SPI recommended", "Spec qty", "Client BOQ qty",
+                              "Status", "Where drawn", "Where SPI recommends", "Why (rule)"],
+               [16, 26, 7, 10, 14, 9, 13, 22, 40, 40, 70],
+               [[l["system"].replace("_", " "), l["description"], l["unit"], l["drawn"], l["recommended"],
+                 l["spec"], l["client_boq"], l["status"], l["where_drawn"], l["where_recommended"], l["why"]]
+                for l in comparison])]
     if room_lines:
-        sheet("By room", ["Room", "Type", "Area m²", "System", "Device", "Drawn", "SPI recommended",
-                          "Difference", "Status", "Note"],
-              [[l["room"], l["room_type"], l["area_m2"], l["system"].replace("_", " "),
-                vocab.label(l["device_type"]), l["drawn"], l["recommended"], l["difference"], l["status"],
-                l["note"]] for l in room_lines], [22, 12, 9, 14, 20, 8, 14, 11, 22, 40])
+        sheets.append(("By room", ["Room", "Type", "Area m²", "System", "Device", "Drawn", "SPI recommended",
+                                   "Difference", "Status", "Note"], [26, 12, 9, 14, 20, 8, 14, 11, 22, 40],
+                       [[l["room"], l["room_type"], l["area_m2"], l["system"].replace("_", " "),
+                         vocab.label(l["device_type"]), l["drawn"], l["recommended"], l["difference"],
+                         l["status"], l["note"]] for l in room_lines]))
     if dr and dr["recommended"]:
         rooms = {r["id"]: r["name"] for r in dr["rooms"]}
-        sheet("Recommended positions", ["Device", "Room", "x (m)", "y (m)", "Height (m)", "Rule", "Why"],
-              [[vocab.label(x["device_type"]), rooms.get(x["room_id"], "—"), x["x_m"], x["y_m"], x["z_m"],
-                x["rule"], x["basis"]] for x in dr["recommended"]], [20, 20, 9, 9, 10, 28, 80])
+        sheets.append(("Recommended positions", ["Device", "Room", "x (m)", "y (m)", "Height (m)", "Rule", "Why"],
+                       [20, 26, 9, 9, 10, 28, 80],
+                       [[vocab.label(x["device_type"]), rooms.get(x["room_id"], "—"), x["x_m"], x["y_m"], x["z_m"],
+                         x["rule"], x["basis"]] for x in dr["recommended"]]))
     if reqs:
-        sheet("Spec requirements", ["Spec", "Clause", "Where", "Read by", "Kind", "System", "Device", "Value",
-                                    "Clause text"],
-              [[names.get(r["spec_id"]), r.get("clause"), r["location"], r.get("read_by", "rules"), r["kind"],
-                (r.get("system") or "").replace("_", " "), vocab.label(r["device_type"]) if r.get("device_type") else "",
-                _value(r), r["text"]] for r in reqs], [22, 8, 10, 16, 12, 14, 18, 22, 90])
+        sheets.append(("Spec requirements", ["Spec", "Clause", "Where", "Read by", "Kind", "System", "Device",
+                                             "Value", "Clause text"], [22, 8, 10, 16, 14, 14, 18, 22, 90],
+                       [[names.get(r["spec_id"]), r.get("clause"), r["location"], r.get("read_by", "rules"),
+                         r["kind"], (r.get("system") or "").replace("_", " "),
+                         vocab.label(r["device_type"]) if r.get("device_type") else "", _value(r), r["text"]]
+                        for r in reqs]))
     if boq_rows:
-        sheet("Client BOQ", ["Row", "Description", "Unit", "Qty", "Read as", "Attributes"],
-              [[r["source_row"], r["description"], r["unit"], r["quantity"],
-                vocab.label(r["device_type"]) if r["device_type"] else "— not matched",
-                "; ".join(f"{k}: {', '.join(v)}" for k, v in r["attributes"].items())] for r in boq_rows],
-              [6, 60, 7, 8, 20, 40])
-    sheet("Not checked", ["What", "Why"], [[n["what"], n["why"]] for n in not_checked], [80, 60])
-    out = io.BytesIO()
-    wb.save(out)
-    return out.getvalue()
+        sheets.append(("Client BOQ", ["Row", "Description", "Unit", "Qty", "Read as", "Attributes"],
+                       [6, 60, 7, 8, 20, 40],
+                       [[r["source_row"], r["description"], r["unit"], r["quantity"],
+                         vocab.label(r["device_type"]) if r["device_type"] else "— not matched",
+                         "; ".join(f"{k}: {', '.join(v)}" for k, v in r["attributes"].items())] for r in boq_rows]))
+    sheets.append(("Not checked", ["What", "Why"], [80, 60], [[n["what"], n["why"]] for n in not_checked]))
+    summary = [
+        ["Project", data.project_name], ["Client", data.client or "—"], ["Reference", data.reference or "—"],
+        ["Drawings", "; ".join(f"{d.floor or 'Plan'}: {d.filename or d.storage_key}"
+                               + (f" × {d.multiplier}" if d.multiplier > 1 else "") for d in drawings) or "—"],
+        ["Specifications", ", ".join(names.values()) or "—"],
+        ["Spec read by", "rules" + "".join(f" + AI ({a['model']}, skill {a['skill_version']})" for a in ai_runs[:1])],
+        ["Client BOQ", (data.boq.filename or data.boq.storage_key) if data.boq else "—"],
+        ["Issues needing review", sum(1 for i in issues if i["severity"] == "review")],
+        ["Not checked", len(not_checked)],
+        ["Engine", ENGINE_VERSION],
+        ["Status", "PROPOSAL — quantities counted off drawings, derived and recommended by rule; for engineer review"],
+    ]
+    sheets.append(("Summary", ["Item", "Value"], [26, 90], summary))
+    return [(t, h, w, safe_sheet_rows(r)) for t, h, w, r in sheets]
 
 
 def _value(r: dict) -> str:

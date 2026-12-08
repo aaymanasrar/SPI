@@ -5,6 +5,7 @@ import { requireSession } from "@/lib/auth";
 import { getProject } from "@/modules/projects/repository";
 import { getReview, type ReviewIssue } from "@/modules/review/repository";
 import { Card, Empty, NoPermission, Pill } from "@/components/ui";
+import { SYSTEM_LABEL, type ReviewSystem } from "@/modules/review/systems";
 
 const DOC_LABEL: Record<string, string> = { drawing: "Drawing", spec: "Spec", boq: "BOQ", rules: "Rule" };
 const DOC_TONE: Record<string, string> = {
@@ -89,7 +90,10 @@ export default async function ReviewResultPage({ params }: { params: Promise<{ i
   const r = await getReview(session.organizationId, id, runId);
   if (!r) notFound();
   const o = r.outputs;
-  const workbook = r.files.find((f) => f.filename.endsWith(".xlsx"));
+  const workbook = r.files.find((f) => f.filename.endsWith(".xlsx") && !f.filename.includes("client_BOQ"));
+  const clientBoq = r.files.find((f) => f.filename.includes("client_BOQ"));
+  const items = o?.boq_lines ?? [];
+  const sections = [...new Set(items.map((l) => l.section))].sort((a, b) => a - b);
   const marked = r.files.find((f) => f.filename.endsWith(".dxf"));
   const review = o?.issues.filter((i) => i.severity === "review") ?? [];
   const notes = o?.issues.filter((i) => i.severity !== "review") ?? [];
@@ -99,10 +103,10 @@ export default async function ReviewResultPage({ params }: { params: Promise<{ i
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
           <Link href={`/projects/${id}/review`} className="text-xs text-muted hover:text-foreground">
-            ← Drawing, spec &amp; BOQ check
+            ← BOQ from drawings &amp; specs
           </Link>
           <h1 className="mt-1 flex items-center gap-2 text-2xl font-light tracking-tight text-foreground">
-            Check results <Pill value={r.status} />
+            BOQ &amp; check <Pill value={r.status} />
           </h1>
           <p className="text-xs text-muted">{r.inputs.join(" · ")} · {r.createdAt.toLocaleString()}</p>
         </div>
@@ -113,10 +117,16 @@ export default async function ReviewResultPage({ params }: { params: Promise<{ i
               Recommended positions
             </Link>
           )}
+          {clientBoq && (
+            <a href={`/projects/${id}/files/${clientBoq.id}?download=1`}
+              className="rounded-full border border-line-strong px-3.5 py-1.5 text-xs text-foreground hover:bg-white/5">
+              Client BOQ, filled in (XLSX)
+            </a>
+          )}
           {workbook && (
             <a href={`/projects/${id}/files/${workbook.id}?download=1`}
               className="rounded-full bg-accent px-3.5 py-1.5 text-xs font-medium text-accent-ink hover:brightness-110">
-              Download BOQ &amp; report (XLSX)
+              Download BOQ (XLSX)
             </a>
           )}
         </div>
@@ -159,7 +169,60 @@ export default async function ReviewResultPage({ params }: { params: Promise<{ i
             </div>
           )}
 
-          <Card title="BOQ" description="Drawn on the plan, recommended by SPI's rules, stated in the spec, priced in the client BOQ. Hover 'why' for the rule.">
+          {items.length > 0 && (
+            <Card
+              title="Bill of quantities"
+              description={`Counted on ${o.floors?.map((f) => f.multiplier > 1 ? `${f.name} ×${f.multiplier}` : f.name).join(", ") || "the drawings"}; equipment the drawings don't show is derived, with the arithmetic in Remarks. Rates are left for pricing in the workbook.`}
+            >
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm">
+                  <thead>
+                    <tr className="border-b border-line text-left text-[11px] uppercase tracking-wider text-faint">
+                      <th className="px-2 py-2">Item</th>
+                      <th className="px-2 py-2">Description</th>
+                      <th className="px-2 py-2">Unit</th>
+                      <th className="px-2 py-2 text-right">Qty</th>
+                      <th className="px-2 py-2">Make</th>
+                      <th className="px-2 py-2">Remarks</th>
+                    </tr>
+                  </thead>
+                  {sections.map((sec) => {
+                    const rows = items.filter((l) => l.section === sec);
+                    return (
+                      <tbody key={sec} className="divide-y divide-line">
+                        <tr className="bg-white/[0.03]">
+                          <td className="px-2 py-2 font-medium text-accent">{sec}.0</td>
+                          <td colSpan={5} className="px-2 py-2 font-medium text-foreground">{SYSTEM_LABEL[rows[0].system as ReviewSystem] ?? label(rows[0].system)}</td>
+                        </tr>
+                        {rows.map((l) => (
+                          <tr key={l.key} className="align-top">
+                            <td className="px-2 py-1.5 font-mono text-xs text-faint">{l.item_no}</td>
+                            <td className="px-2 py-1.5 text-foreground">
+                              {l.description}
+                              {l.source !== "drawing" && (
+                                <span className={`ml-2 rounded px-1.5 py-0.5 text-[10px] ${l.source === "derived" ? "bg-sky-400/15 text-sky-300" : "bg-violet-400/15 text-violet-300"}`}>
+                                  {l.source === "derived" ? "derived" : "spec"}
+                                </span>
+                              )}
+                            </td>
+                            <td className="px-2 py-1.5 text-muted">{l.unit}</td>
+                            <td className="px-2 py-1.5 text-right tabular-nums">{l.qty}</td>
+                            <td className="px-2 py-1.5 text-xs text-muted">{l.make || "—"}</td>
+                            <td className="max-w-[420px] px-2 py-1.5 text-xs text-faint">{l.remarks}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    );
+                  })}
+                </table>
+              </div>
+              {o.excluded_systems && o.excluded_systems.length > 0 && (
+                <p className="mt-3 text-xs text-faint">Left out of scope: {o.excluded_systems.map(label).join(", ")}.</p>
+              )}
+            </Card>
+          )}
+
+          <Card title="Drawn vs SPI rules vs spec vs client BOQ" description="Device by device. Hover 'why' for the rule.">
             {o.boq.length === 0 ? <Empty>Nothing to list.</Empty> : (
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
@@ -234,6 +297,19 @@ export default async function ReviewResultPage({ params }: { params: Promise<{ i
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/projects/${id}/files/${marked.previewId}`} alt="Drawing with SPI's recommended device positions" className="w-full" />
                 </Link>
+              </Card>
+            )}
+            {o.clarifications && o.clarifications.length > 0 && (
+              <Card title={`Clarifications needed (${o.clarifications.length})`} description="Facts a price needs that neither drawings nor spec gave — RFI points.">
+                <ul className="space-y-2 text-sm">
+                  {o.clarifications.map((q, k) => (
+                    <li key={k}>
+                      <span className="text-xs font-medium text-accent">{q.ref}</span>{" "}
+                      <span className="text-foreground">{q.issue}.</span>{" "}
+                      <span className="text-xs text-faint">→ {q.action}</span>
+                    </li>
+                  ))}
+                </ul>
               </Card>
             )}
             <Card title={`Not checked (${o.not_checked.length})`} description="Listed so a gap is never mistaken for a pass.">

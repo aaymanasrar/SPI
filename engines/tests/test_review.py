@@ -161,11 +161,14 @@ def test_recommended_positions_go_on_their_own_layer_in_a_copy(storage, device_r
 
 def test_workbook_has_the_sheets_a_person_needs(storage, device_rules):
     _check(storage, device_rules, specs=[{"document_id": "s", "storage_key": "spec.pdf"}],
-           boq={"document_id": "b", "storage_key": "boq.xlsx"})
+           boq={"document_id": "b", "storage_key": "boq.xlsx"}, client_boq_key="out/c.xlsx")
     wb = load_workbook(io.BytesIO(storage.read("out/review.xlsx")))
-    assert wb.sheetnames == ["Summary", "BOQ", "Issues", "By room", "Recommended positions",
-                             "Spec requirements", "Client BOQ", "Not checked"]
-    head = [c.value for c in wb["BOQ"][1]]
+    assert wb.sheetnames == ["BOQ", "Discrepancies", "Assumptions & Exclusions", "Legend", "Take-off",
+                             "Comparison", "By room", "Recommended positions", "Spec requirements",
+                             "Client BOQ", "Not checked", "Summary"]
+    assert [c.value for c in wb["BOQ"][5]] == ["Item No.", "Description", "Unit", "Qty", "Make / Model",
+                                               "Unit Rate", "Total", "Remarks"]
+    head = [c.value for c in wb["Comparison"][1]]
     assert head[3:7] == ["Drawn qty", "SPI recommended", "Spec qty", "Client BOQ qty"]
 
 
@@ -243,7 +246,8 @@ def test_boq_alone_against_spec(storage):
     r = check(CheckInput(document_id="r", specs=[{"document_id": "s", "storage_key": "spec.docx"}],
                          boq={"document_id": "b", "storage_key": "boq.xlsx"},
                          output_key="out/r.xlsx"), storage)
-    assert r.files[0].name == "review.xlsx" and len(r.files) == 1
+    # The review, and the client's BOQ filled in; no drawing, so no marked-up DXF.
+    assert [f.name for f in r.files] == ["review.xlsx", "client_boq_SPI.xlsx"]
     assert any(i["code"] == "BOQ-VS-SPEC-QUANTITY" for i in r.outputs["issues"])
     assert not any(i["code"].startswith("DRAWING") for i in r.outputs["issues"])
 

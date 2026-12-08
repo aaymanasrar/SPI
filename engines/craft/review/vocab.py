@@ -64,7 +64,8 @@ SYSTEM_PHRASES: dict[str, list[str]] = {
     "fire_alarm": ["fire alarm", "fire detection", "fire alarm system", "fdas"],
     "cctv": ["cctv", "video surveillance", "closed circuit television"],
     "access_control": ["access control", "acs"],
-    "data": ["structured cabling", "data network", "data system", "lan"],
+    "data": ["structured cabling", "data network", "data system", "lan", "horizontal cabling",
+             "data cabling", "network cabling", "copper cabling", "backbone cabling"],
     "public_address": ["public address", "voice evacuation", "pava"],
     "intrusion": ["intrusion", "intruder alarm", "burglar alarm"],
 }

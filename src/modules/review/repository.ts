@@ -41,7 +41,24 @@ export type ReviewRoomLine = {
   status: string;
   note: string | null;
 };
+export type ReviewBoqItem = {
+  key: string;
+  item_no: string;
+  section: number;
+  system: string;
+  description: string;
+  unit: string;
+  qty: number;
+  make: string;
+  source: "drawing" | "spec" | "derived";
+  remarks: string;
+};
+
 export type ReviewOutputs = {
+  boq_lines?: ReviewBoqItem[];
+  clarifications?: { ref: string; issue: string; action: string }[];
+  excluded_systems?: string[];
+  floors?: { name: string; multiplier: number; devices: number; rooms: number }[];
   summary: {
     issues: number; review: number; info: number; rooms: number; drawn_devices: number;
     recommended_devices: number; spec_requirements: number; boq_rows: number;
