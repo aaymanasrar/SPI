@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SmartPage Intelligence
 
-## Getting Started
+Pre-sales engineering platform for SmartPage Technology Arabia's ELV, ICT, fire
+and power work. It reads drawings, specs and client BOQs and checks them against
+a sourced rules library. It sizes equipment with deterministic calculators and
+writes the BOQ, review workbook and marked-up DXF an engineer then signs off.
 
-First, run the development server:
+The design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The rule that
+governs everything: no engineering value without a source. Every rule cites its
+document, every default is reported as an assumption, and nothing is approved
+automatically.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `src/` | Next.js 16 app (App Router, server actions). Read `node_modules/next/dist/docs/` before changing Next code; see `AGENTS.md` |
+| `supabase/migrations/` | The schema, RLS, approval gates and the seeded rules library, as numbered SQL |
+| `engines/` | Python craft engines (DXF, IFC, PDF, Word, Excel, review), an HTTP service on loopback |
+| `calc_engine/` | Deterministic calculators the rules bind to (battery, UPS, PoE, storage, voltage drop, cable sizing…) |
+| `knowledge/` | Source documents and research behind every rule |
+| `simulator/`, `viewer/` | The 3D building viewer and its generator |
+| `scripts/` | Migration, RLS, licence and tenant-isolation checks; dev seeding |
+
+## Setup
 
 ```bash
+npm install
+cp .env.example .env              # fill DATABASE_URL (direct, port 5432) and the SUPABASE_* keys
+./scripts/migrate.sh              # applies every migration in order
+node scripts/seed-dev-user.mjs    # creates the organization and a sign-in
+cd engines && python -m venv .venv && .venv/bin/pip install -e ".[dev]" && cd ..
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The order does not matter for the rules library. Since migration 0033, creating
+an organization seeds it with the full library: rules, tests, relationships,
+interfaces, catalogue and calculator bindings. Before 0033, an organization
+created after the migrations got none of it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Every seeded rule starts as a **draft**. A rule reaches `approved` only after an
+engineer approves it, it has passing tests, and it has no unresolved conflict.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm test                                          # typecheck, lint, policy checks, engine + calc_engine tests
+npm run build
+./scripts/check-rls "$DATABASE_URL"               # every table has RLS, every view is security_invoker
+bash scripts/tests/tenant-isolation.test.sh "$DATABASE_URL"
+```

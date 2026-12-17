@@ -34,6 +34,7 @@ from . import ai, vocab
 from .boq import annotate_client_boq, build_lines, safe_sheet_rows, write_workbook
 from .derive import DeriveSettings, derive
 from .drawing import DETECTORS, _status, compare, review_drawing
+from .jurisdiction import cctv_retention_issue
 from .spec import read_spec_bytes
 
 XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -61,6 +62,7 @@ class CheckInput(BaseModel):
     document_id: str = Field(description="the record this check is filed under")
     project_name: str = "Project"
     client: str | None = None
+    jurisdiction: str | None = Field(None, description="the project's jurisdiction, e.g. 'KSA'; turns on local-law checks such as KSA-CCTV-04 retention")
     reference: str | None = Field(None, description="quotation / SO number, printed on the BOQ")
     drawing: DocRef | None = Field(None, description="one DXF floor plan (or use drawings)")
     drawings: list[DrawingRef] = Field(default_factory=list, description="DXF floor plans, one per floor")
@@ -297,6 +299,13 @@ def check(data: CheckInput, storage: Storage | None = None) -> ToolResult:
     if drawings and not takeoff:
         not_checked.append({"what": "BOQ device lines", "why": "no device block on the drawings matched the symbol map"})
     _price_info(rfi, reqs, counts)
+    if data.derive_items and floors:
+        cams = counts[("cctv", "camera")] + counts[("cctv", "ptz_camera")]
+        ret = spec_vals.get("retention_days")
+        law = cctv_retention_issue(data.jurisdiction, cams, ret[0] if ret else settings.retention_days,
+                                   f"spec {ret[1]}" if ret else "assumed default, no period in the spec")
+        if law:
+            issues.append(law)
 
     # ---- files ---------------------------------------------------------------------------------
     legend_rows = [{"block": b, "layer": l, "system": s_, "device_type": dt, "count": c,

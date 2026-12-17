@@ -132,6 +132,8 @@ export async function runReviewAction(
       document_id: parsed.projectId,
       project_name: project.name,
       client: parsed.client ?? project.clientName,
+      // Turns on local-law checks (e.g. KSA-CCTV-04 recording retention).
+      jurisdiction: project.jurisdiction,
       reference: parsed.reference,
       drawings: parsed.drawings.map((d, i) => ({
         ...ref(byId.get(d.id)!),

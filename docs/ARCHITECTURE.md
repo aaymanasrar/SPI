@@ -66,12 +66,12 @@ answer is a defect, not a rounding detail.
 |---|---|---|---|
 | App framework | Next.js (App Router) + TypeScript | §8 recommends it; server actions keep mutations server-side, which suits "authorize every mutation" (§21.1) | Remix; separate React SPA + Node API |
 | Database | PostgreSQL | §8; the model is heavily relational with FK integrity, enums and audit requirements | None seriously — the data model rules out a document store |
-| Schema/migrations | Prisma | §26 requires migrations; Prisma's migration tooling and generated types are the most conventional choice for handover to a technical team | Drizzle (SQL-first, lighter); revisit if raw-SQL control becomes limiting |
-| Background jobs | pg-boss | Document/vision/CAD work and long AI jobs must not block requests (§8 Workers). pg-boss uses the Postgres we already run — no Redis to operate | BullMQ + Redis, if job volume later justifies the extra infrastructure |
+| Schema/migrations | Plain SQL migrations in `supabase/migrations/`, applied in order by `scripts/migrate.sh`; queries through postgres.js (`src/lib/db.ts`, camelCase transform) | §26 requires migrations. *As built:* the schema leans on triggers, RLS and plpgsql seeders that an ORM schema file cannot express, so SQL is the source of truth. (Originally planned: Prisma.) | Prisma, Drizzle |
+| Background jobs | *As built:* none. Craft engine calls run synchronously from the server action with a timeout (180 s, 900 s with AI reading) and are recorded in `craft_operations` (§18.8). | Long AI jobs must not block requests (§8 Workers). This is still open: a queue (originally planned: pg-boss, on the Postgres already run) is needed before long jobs run in production | pg-boss; BullMQ + Redis |
 | Object storage | S3-compatible behind a `StorageProvider` interface | §8 object storage, §22 signed/time-limited access, §14.2 originals preserved | Local filesystem for development only |
-| Auth | Auth.js with database sessions | Multi-tenant isolation (§22) and 7 custom roles (§6) need full control over the session/role model | Clerk or a managed auth provider — rejected to avoid coupling tenancy to a vendor |
+| Auth | Supabase Auth for identity (`@supabase/ssr`); roles, memberships and permissions in our own tables (`src/lib/auth.ts`, `src/lib/rbac.ts`) and RLS | Multi-tenant isolation (§22) and 7 custom roles (§6) need full control over the role model; that stays in our schema, only sign-in is delegated. (Originally planned: Auth.js.) | Auth.js; Clerk |
 | AI providers | Internal adapter, provider-agnostic | §10 defines capabilities, not vendors. Model availability and pricing change frequently | — |
-| Testing | Vitest (unit/integration) + Playwright (E2E) | §26 requires tests for every deterministic calculation | — |
+| Testing | *As built:* `npm test` = typecheck, lint, the `scripts/tests` policy checks, and pytest over `engines/tests` (craft engines and `calc_engine`). `scripts/tests/tenant-isolation.test.sh <db-url>` and `scripts/check-rls <db-url>` need a database. No TypeScript unit or E2E suite yet. | §26 requires tests for every deterministic calculation | Vitest + Playwright (planned) |
 
 ### 2.1 Modular monolith, not microservices
 
@@ -98,10 +98,9 @@ smartpage-intelligence/
 │   ├── decisions/                   ADRs, numbered, append-only
 │   └── data-requests/               Appendix A tracking (§17)
 │
-├── prisma/
-│   ├── schema.prisma
-│   ├── migrations/
-│   └── seed/                        non-engineering placeholders ONLY (Prompt B)
+├── supabase/
+│   └── migrations/                  numbered SQL, forward-only; 0033 provisions
+│                                    every new organization with the library
 │
 ├── src/
 │   ├── app/                         Next.js routes
@@ -205,7 +204,7 @@ organizations        id, name, status
 users                id, email, name, status, last_login_at
 memberships          id, user_id, organization_id, role, status
 roles/permissions    see §6 — stored, not hard-coded, so permissions are auditable
-sessions             Auth.js database sessions
+(sessions)           held by Supabase Auth; users.auth_user_id links them
 ```
 
 ### 5.2 Projects and the building model (§9)

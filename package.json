@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test:engines": "cd engines && .venv/bin/python -m pytest -q tests",
+    "test:scripts": "bash scripts/tests/licence-policy.test.sh && bash scripts/tests/tool-policy-drift.test.sh",
+    "test": "npm run typecheck && eslint . --quiet && npm run test:scripts && npm run test:engines"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

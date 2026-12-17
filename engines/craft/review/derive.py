@@ -187,8 +187,9 @@ def derive(floors: list[dict], counts: Counter, s: DeriveSettings, spec: dict) -
             rfi.append({"ref": "CCTV", "issue": "No recording period stated in the spec",
                         "action": f"Confirm retention days; storage assumes {s.retention_days} days."})
         tb = cams * s.camera_bitrate_mbps * 86400 * days / 8 / 1e6
-        add("cctv", "storage", f"Surveillance-grade storage, {tb:.1f} TB usable (RAID as per spec)", "Lot", 1,
-            f"{cams} cameras × {s.camera_bitrate_mbps:g} Mbit/s × {days} days = {tb:.1f} TB"
+        add("cctv", "storage", f"Surveillance-grade storage, {tb:.1f} TB net recording capacity, plus file-system and RAID overhead as per spec", "Lot", 1,
+            f"{cams} cameras × {s.camera_bitrate_mbps:g} Mbit/s × {days} days = {tb:.1f} TB net "
+            "(before file-system and RAID overhead; calc_engine.video_storage sizes the array)"
             + (f" (days from spec {ret[1]})" if ret else ""), ("camera_bitrate_mbps",))
         ports = _up(cams * (1 + s.switch_spare))
         add("cctv", "poe_switch", f"PoE+ access switch, {s.switch_ports} ports", "No.", _up(ports / s.switch_ports),

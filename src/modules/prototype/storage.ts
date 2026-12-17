@@ -12,7 +12,7 @@ import path from "node:path";
  * same layout on S3-compatible storage mounted where the engines can read it.
  */
 export function storageRoot(): string {
-  return path.resolve(process.env.CRAFT_STORAGE_ROOT || "storage");
+  return path.resolve(/* turbopackIgnore: true */ process.env.CRAFT_STORAGE_ROOT || "storage");
 }
 
 /** Accepted drawing types and the document classification they get. */
@@ -61,7 +61,7 @@ export async function saveUpload(
   // reach outside the storage root.
   const storageKey = path.posix.join("org", organizationId, "project", projectId, "drawings",
     `${randomUUID()}-${filename}`);
-  const target = path.join(storageRoot(), storageKey);
+  const target = path.join(/* turbopackIgnore: true */ storageRoot(), storageKey);
   await mkdir(path.dirname(target), { recursive: true });
   await writeFile(target, bytes, { flag: "wx" });
   return {
