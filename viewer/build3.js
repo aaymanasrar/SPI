@@ -29,6 +29,10 @@ KG.rooms.forEach(function(r){
 
 // --- walls with door and window openings --------------------------------
 var TH=0.11, DOOR_H=2.10, SILL=0.95, WIN_H=1.35;
+// Solid wall runs at body height, in plan metres, for walk-mode collision.
+// Door openings are gaps here because only solid() records a run; a window's
+// sill is solid from the floor, so windows block like walls do.
+var BLOCKERS=[], BODY_LO=0.3, BODY_HI=1.7;
 function openingsOn(a,b,horiz,fixed){
   var out=[];
   function consider(list,kind,h,sill){
@@ -49,6 +53,7 @@ function wallRun(a,b,fixed,horiz){
   var cur=lo;
   function solid(s,e,y0,y1){
     if(e-s<0.02||y1-y0<0.02) return;
+    if(y0<BODY_HI&&y1>BODY_LO) BLOCKERS.push({horiz:horiz,fixed:fixed,s:s,e:e});
     var m=horiz?box(e-s,y1-y0,TH,FIN.wall,{r:0.9}):box(TH,y1-y0,e-s,FIN.wall,{r:0.9});
     gShell.add(put(m,horiz?MX((s+e)/2):MX(fixed),(y0+y1)/2,horiz?MZ(fixed):MZ((s+e)/2)));
   }

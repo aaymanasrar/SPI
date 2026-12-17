@@ -18,6 +18,14 @@ const FROM_PROJECT: Record<string, ReviewSystem> = {
   acs: "access_control",
   structured_cabling: "data",
   network: "data",
+  // 0030 systems the review engine already has a vocabulary for. The rest
+  // (nurse call, BMS, power, ...) have no review vocabulary yet and are left out
+  // rather than forced into a system whose devices they do not have.
+  fibre_backbone: "data",
+  wlan: "data",
+  voice_evacuation: "public_address",
+  public_address: "public_address",
+  intrusion_detection: "intrusion",
 };
 
 export function reviewSystemsOf(projectSystemCodes: string[]): ReviewSystem[] {

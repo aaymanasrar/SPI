@@ -45,6 +45,12 @@ EXPECT = {
     "SPT-AC-06": ["<= 1.22 m AFF"],
     "SPT-AC-08": ["Door position switch + REX on every controlled door"],
     "SPT-SC-10": [">= 2 outlets per work area (~10 m2)"],
+    # Routing and the review pass (bim.prototype "routing").
+    "SPT-SC-01": ["Permanent link <= 90 m"],
+    "SPT-SC-03": ["3 m in TR; 0.3 m at outlet (copper)"],
+    "SPT-SC-09": [">= 1 TR per floor; extra if floor > 1,000 m2 or any run > 90 m"],
+    "SPT-AC-07": ["Wiegand typ. <= 150 m; OSDP/RS-485 <= 1,200 m"],
+    "SPT-FA-20": ["Design <= 80% of loop device & current capacity"],
 }
 
 
@@ -69,6 +75,14 @@ def device_rules(page: dict) -> dict:
         "data_outlets": {"rule": "SPT-SC-10 (code - verify)", "source": src("SPT-SC-10"),
                          "area_per_group_m2": 10, "outlets_per_group": 2, "height_m": 0.3,
                          "height_basis": "not in the rules library; a common outlet height, assumed"},
+        "routing": {
+            "permanent_link": {"rule": "SPT-SC-01", "source": src("SPT-SC-01"), "max_m": 90},
+            "slack": {"rule": "SPT-SC-03", "source": src("SPT-SC-03"), "tr_m": 3, "outlet_m": 0.3},
+            "telecom_room": {"rule": "SPT-SC-09", "source": src("SPT-SC-09"), "area_per_tr_m2": 1000},
+            "reader_cable": {"rule": "SPT-AC-07 (practice)", "source": src("SPT-AC-07"),
+                             "wiegand_m": 150, "osdp_m": 1200},
+            "loop_loading": {"rule": "SPT-FA-20 (practice)", "source": src("SPT-FA-20"), "max_fraction": 0.8},
+        },
     }
 
 _VALUE = re.compile(r"'(?:[^']|'')*'|null|true|false|-?\d+(?:\.\d+)?")

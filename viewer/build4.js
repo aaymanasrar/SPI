@@ -226,6 +226,22 @@ if(window.matchMedia){
 }
 new MutationObserver(repaint).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 
+// Walk-mode collision against the solid wall runs recorded in build3.js.
+// depth() is how far the walker's body is inside walls (0 when clear). A
+// move is allowed if it ends clear or less deep than it started, so a walker
+// placed inside a wall can back out but cannot slide through it or the next.
+var BODY_R=0.2;
+function depth(wx,wz){
+  var px=wx+cx, py=cz-wz, d=0;
+  for(var i=0;i<BLOCKERS.length;i++){
+    var b=BLOCKERS[i], along=b.horiz?px:py, across=b.horiz?py:px;
+    var over=Math.min(TH/2+BODY_R-Math.abs(across-b.fixed),along-(b.s-BODY_R),(b.e+BODY_R)-along);
+    if(over>0) d+=over;
+  }
+  return d;
+}
+function canMove(x0,z0,x1,z1){ var d1=depth(x1,z1); return d1===0||d1<depth(x0,z0)-1e-9; }
+
 var last=performance.now();
 function frame(now){
   var dt=Math.min(0.05,(now-last)/1000); last=now;
@@ -236,8 +252,11 @@ function frame(now){
     if(keys.a||keys.arrowleft)s-=1;
     if(keys.d||keys.arrowright)s+=1;
     if(f||s){
-      walk.x+=(Math.sin(walk.yaw)*f+Math.cos(walk.yaw)*s)*sp;
-      walk.z+=(Math.cos(walk.yaw)*f-Math.sin(walk.yaw)*s)*sp;
+      var dx=(Math.sin(walk.yaw)*f+Math.cos(walk.yaw)*s)*sp,
+          dz=(Math.cos(walk.yaw)*f-Math.sin(walk.yaw)*s)*sp;
+      // One axis at a time, so walking into a wall slides along it.
+      if(canMove(walk.x,walk.z,walk.x+dx,walk.z)) walk.x+=dx;
+      if(canMove(walk.x,walk.z,walk.x,walk.z+dz)) walk.z+=dz;
       var pad=1.0;
       walk.x=Math.max(MX(0)-pad,Math.min(MX(KG.building.width_m)+pad,walk.x));
       walk.z=Math.min(MZ(0)+pad,Math.max(MZ(KG.building.depth_m)-pad,walk.z));

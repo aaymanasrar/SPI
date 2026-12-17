@@ -23,6 +23,8 @@ function renderAll() {
   renderInspector();
   renderFindings();
   renderRules();
+  renderServices();
+  wireStory();
 }
 
 function renderModelInfo() {
@@ -445,10 +447,10 @@ function wire() {
     applyBuildingOptions();
   };
   $("showAll").addEventListener("click", function () {
-    preset(["doors", "windows", "floors", "slabs", "roof", "stairs", "furniture", "ground", "devices"], "solid");
+    preset(["doors", "windows", "floors", "slabs", "roof", "stairs", "furniture", "ground", "devices", "cables"], "solid");
   });
   $("showPlan").addEventListener("click", function () {
-    preset(["doors", "windows", "floors", "stairs", "devices"], "solid");
+    preset(["doors", "windows", "floors", "stairs", "devices", "cables"], "solid");
     setView("plan");
   });
   $("optExplode").addEventListener("input", function (e) { BLD.explode = Number(e.target.value); applyBuildingOptions(); });

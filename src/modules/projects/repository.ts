@@ -216,12 +216,22 @@ export async function createClient(
   return rows[0];
 }
 
-/** Systems available to select. Reference data, not tenant-scoped. */
-export async function listSystems(): Promise<
-  { id: string; code: string; name: string }[]
-> {
-  return sql<{ id: string; code: string; name: string }[]>`
-    select id, code, name from systems order by name
+export type SelectableSystem = {
+  id: string;
+  code: string;
+  name: string;
+  /** The SmartPage division that delivers it (0030). Null only if a system was
+   *  added without one, which 0030's check refuses at migration time. */
+  divisionName: string | null;
+};
+
+/** Systems available to select, in division order. Reference data, not tenant-scoped. */
+export async function listSystems(): Promise<SelectableSystem[]> {
+  return sql<SelectableSystem[]>`
+    select s.id, s.code, s.name, d.name as division_name
+      from systems s
+      left join service_divisions d on d.id = s.division_id
+     order by d.sort_order nulls last, s.name
   `;
 }
 

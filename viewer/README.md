@@ -13,7 +13,7 @@ came from.
 | `build1.js` | palette, finishes, and the furniture builders |
 | `build2.js` | the ELV devices, modelled as the real products |
 | `build3.js` | floors, walls with door and window openings, interior fit-out |
-| `build4.js` | device placement, markers, coverage, camera modes, the rail |
+| `build4.js` | device placement, markers, coverage, camera modes and walk-mode wall collision, the rail |
 
 They are separate files because one 1,000-line page is unreviewable. They are
 concatenated at build time because an Artifact is a single HTML file.

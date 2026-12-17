@@ -772,8 +772,41 @@ def prototype(data: PrototypeInput, storage: Storage | None = None) -> ToolResul
                        + "). None is in the drawings: each is a proposal with its rule.",
                 action="Review the layout; cameras and access points are not proposed, as the "
                        "library has no placement rule for them."))
-            for d in devices:
-                res.provenance.append(Provenance(value_ref=f"device:{d['id']}", source=f"rule {d['rule']}"))
+    services = None
+    if devices:
+        from .routing import plan_services
+        services = plan_services(levels, spaces, devices, data.device_rules)
+        devices.extend(services["equipment"])
+        device_counts = {}
+        for d in devices:
+            device_counts[d["device_type"]] = device_counts.get(d["device_type"], 0) + 1
+        final = services["review"]["passes"][-1]
+        for c in final["checks"]:
+            if c["status"] == "fail":
+                res.findings.append(Finding(
+                    code=f"REVIEW-{c['code']}", severity="review", subject=f"document:{data.document_id}",
+                    detail=f"{c['title']}: {c['detail']} (after the review's own corrections).",
+                    action="; ".join(i["note"] for i in c["items"][:5]) or "See the review in the 3D view."))
+            elif c["status"] in ("not_checked", "review"):
+                res.findings.append(Finding(
+                    code=f"REVIEW-{c['code']}", severity="info", subject=f"document:{data.document_id}",
+                    detail=f"{c['title']}: {c['detail']}.",
+                    action="Supply what the check needs, or check it on the design."))
+        if services["routes"]:
+            res.assumptions.append(Assumption(
+                key="Services: containment height", value="halfway up the ceiling void",
+                basis="a floor plan shows no containment; routes are drawn where it usually runs",
+                verify_from="the reflected ceiling plan or the containment layout"))
+            res.assumptions.append(Assumption(
+                key="Services: head-end rooms", value=", ".join(sorted({e["space"] for e in services["equipment"]})),
+                basis="chosen from room names and run lengths; the real rooms are a design decision",
+                verify_from="the ELV riser diagram or the architect's room schedule"))
+        for note in services["notes"]:
+            res.findings.append(Finding(code="SERVICES-NOTE", severity="review",
+                                        subject=f"document:{data.document_id}", detail=note,
+                                        action="Check the plan reading for this floor."))
+    for d in devices:
+        res.provenance.append(Provenance(value_ref=f"device:{d['id']}", source=f"rule {d['rule']}"))
 
     top = levels[-1]
     roof = {"z": round(top["elevation_m"] + H["storey_height_m"], 3), "footprint": top["footprint"],
@@ -794,6 +827,7 @@ def prototype(data: PrototypeInput, storage: Storage | None = None) -> ToolResul
         "counts_by_storey": [], "unmapped_elements": [],
         "element_map": None, "context_without_outline": {},
         "building": {"levels": levels, "roof": roof, "heights": H},
+        "services": services,
         "bounds_m": {"min": [min(xs_all), min(ys_all), min(zs)], "max": [max(xs_all), max(ys_all), max(zs)]}
         if xs_all else None,
     }

@@ -155,7 +155,14 @@ export async function makeModelAction(
     const gaps = r.result.missing.length
       ? ` ${r.result.missing.length} item(s) could not be read and are listed in the viewer.`
       : "";
-    return { ok: true, message: `3D model ready.${gaps} Open it from the list below.` };
+    // The services review, when devices were proposed: what passed and what a person must look at.
+    const review = (r.result.outputs as { services?: { review?: { passes: { tally: Record<string, number> }[] } } })
+      ?.services?.review;
+    const last = review?.passes[review.passes.length - 1]?.tally;
+    const checked = last
+      ? ` Services review: ${last.pass} pass, ${last.fail} need a person, ${last.not_checked} not checkable from a plan.`
+      : "";
+    return { ok: true, message: `3D model ready.${gaps}${checked} Open it from the list below.` };
   });
 }
 

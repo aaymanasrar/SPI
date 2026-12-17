@@ -269,20 +269,29 @@ export default async function ProjectPage({
         {maySelectSystems ? (
           <ActionForm action={setProjectSystemsAction} submitLabel="Save systems">
             <input type="hidden" name="projectId" value={id} />
-            <div className="space-y-2">
-              {systems.map((s) => (
-                <label key={s.id} className="flex items-center gap-2 text-sm">
-                  <input
-                    type="checkbox"
-                    name="systemIds"
-                    value={s.id}
-                    defaultChecked={selectedIds.has(s.id)}
-                    className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
-                  />
-                  <span className="text-slate-800 dark:text-slate-200">
-                    {s.name}
-                  </span>
-                </label>
+            <div className="space-y-4">
+              {groupByDivision(systems).map(([division, members]) => (
+                <fieldset key={division}>
+                  <legend className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+                    {division}
+                  </legend>
+                  <div className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+                    {members.map((s) => (
+                      <label key={s.id} className="flex items-center gap-2 text-sm">
+                        <input
+                          type="checkbox"
+                          name="systemIds"
+                          value={s.id}
+                          defaultChecked={selectedIds.has(s.id)}
+                          className="h-4 w-4 rounded border-slate-300 text-teal-700 focus:ring-teal-600"
+                        />
+                        <span className="text-slate-800 dark:text-slate-200">
+                          {s.name}
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
               ))}
             </div>
           </ActionForm>
@@ -390,4 +399,14 @@ function DoorBars({ fire, total }: { fire: number; total: number }) {
       <div className="mt-1 text-[10px] text-faint">{fire} fire-rated</div>
     </div>
   );
+}
+
+/** Systems grouped under their division, keeping the order listSystems returns. */
+function groupByDivision<T extends { divisionName: string | null }>(systems: T[]): [string, T[]][] {
+  const groups = new Map<string, T[]>();
+  for (const s of systems) {
+    const key = s.divisionName ?? "Other";
+    groups.set(key, [...(groups.get(key) ?? []), s]);
+  }
+  return [...groups];
 }

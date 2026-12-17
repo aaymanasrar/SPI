@@ -10,7 +10,7 @@ var BLD = { levels: [], openingMeshes: [], ceilings: [], fitout: [], roof: null,
 // Every part belongs to one layer the panel can switch off. Lintels and sill
 // walls belong to the walls, so hiding walls hides them too; glass and frames
 // belong to the windows, frames and leaves to the doors.
-var LAYERS = ["walls", "doors", "windows", "floors", "slabs", "roof", "stairs", "furniture", "ceilings", "ground", "devices"];
+var LAYERS = ["walls", "doors", "windows", "floors", "slabs", "roof", "stairs", "furniture", "ceilings", "ground", "devices", "cables"];
 function layer(name, obj) {
   (BLD.layers[name] = BLD.layers[name] || []).push(obj);
   return obj;
@@ -329,6 +329,7 @@ function buildBuilding() {
   BLD.ground = ground;
   layer("ground", ground);
   enableShadows(span);
+  buildServices();
   applyBuildingOptions();
   return true;
 }
@@ -369,6 +370,7 @@ function applyBuildingOptions() {
     m.transparent = ghost; m.opacity = ghost ? 0.22 : 1; m.depthWrite = !ghost; m.needsUpdate = true;
   });
   BLD.levels.forEach(function (l) { l.node.group.position.z = l.index * BLD.explode; });
+  applyServices();
   renderer.localClippingEnabled = false;
   renderer.clippingPlanes = BLD.cut == null ? [] : [new THREE.Plane(new THREE.Vector3(0, -1, 0), BLD.cut - O.z)];
 }

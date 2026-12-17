@@ -186,3 +186,75 @@ def test_device_layout_is_proposed_from_rules_and_covers_every_room(store):
 
 def test_no_rules_no_devices(dxf_result):
     assert dxf_result.outputs["devices"] == []
+
+
+# -- services: head-ends, routes, clashes and the review ------------------------------------
+
+@pytest.fixture(scope="module")
+def serviced(store):
+    return _run(store, [{"document_id": "a", "storage_key": "plan-L0.dxf"},
+                        {"document_id": "b", "storage_key": "plan-L1.dxf"}], device_rules=_device_rules())
+
+
+def test_every_device_is_routed_to_a_head_end_within_the_rules(serviced):
+    s = serviced.outputs["services"]
+    kinds = sorted(e["device_type"] for e in s["equipment"])
+    # A telecom room per floor (SC-09), the fire panel, the access controller.
+    assert kinds == ["access_controller", "fire_alarm_panel", "telecom_rack", "telecom_rack"]
+    assert all(e["proposed"] and e["basis"] for e in s["equipment"])
+    devs = [d for d in serviced.outputs["devices"] if not d.get("equipment")]
+    routed = {end for r in s["routes"] for end in r["ends"]}
+    assert {d["id"] for d in devs} <= routed, "a device with no route"
+    data = [r for r in s["routes"] if r["system"] == "data" and r["kind"] == "home_run"]
+    assert data and all(r["permanent_link_m"] <= 90 for r in data)
+    # Slack (SC-03) is inside every link: no link is shorter than 3.3 m.
+    assert min(r["permanent_link_m"] for r in data) >= 3.3
+    loops = [r for r in s["routes"] if r["kind"] == "loop"]
+    assert len(loops) == 2 and all(r["devices"] > 0 for r in loops)
+
+
+def test_review_corrects_what_a_rule_says_how_to_and_reports_the_rest(serviced):
+    first, second = serviced.outputs["services"]["review"]["passes"]
+    status = lambda p, code: next(c["status"] for c in p["checks"] if c["code"] == code)  # noqa: E731
+    # Shared paths and devices in doorways are found on the first pass and fixed.
+    assert status(first, "ROUTE-CLASH") == "fail" and status(second, "ROUTE-CLASH") == "pass"
+    assert status(first, "DEVICE-CLASH") == "fail" and status(second, "DEVICE-CLASH") == "pass"
+    assert serviced.outputs["services"]["clashes"]["remaining"] == 0
+    # The fixture's first-floor toilets have no door: found, and not "fixed".
+    access = next(c for c in second["checks"] if c["code"] == "ROOM-ACCESS")
+    assert access["status"] == "fail" and [i["ref"] for i in access["items"]] == ["L1-R2"]
+    assert "REVIEW-ROOM-ACCESS" in [f.code for f in serviced.findings]
+    # No loop capacity was given, so loop loading is not checked — and says why.
+    assert status(second, "SPT-FA-20 (practice)") == "not_checked"
+    # A door contact on the door head is not a clash.
+    assert not any("door contact" in c["what"] for c in serviced.outputs["services"]["review"]["corrections"])
+
+
+def test_a_run_over_90_m_gets_another_telecom_room(tmp_path):
+    """A 150 m x 6 m building: under 1,000 m², so SC-09's area test asks for one
+    telecom room, but the far outlets are beyond SC-01's 90 m from it."""
+    from PIL import ImageDraw
+    px, L, W = 20, 150, 6
+    im = Image.new("L", (L * px + 80, W * px + 80), 255)
+    d = ImageDraw.Draw(im)
+    o, t = 40, 5
+
+    def wall(x0, y0, x1, y1):
+        d.rectangle([o + x0 * px - t // 2, o + y0 * px - t // 2, o + x1 * px + t // 2, o + y1 * px + t // 2], fill=0)
+    wall(0, 0, L, 0), wall(0, W, L, W), wall(0, 0, 0, W), wall(L, 0, L, W)
+    for x in range(15, L, 15):
+        wall(x, 0, x, W)
+        d.rectangle([o + x * px - t, o + (3 - 0.45) * px, o + x * px + t, o + (3 + 0.45) * px], fill=255)
+    s = LocalStorage(tmp_path)
+    buf = tmp_path / "long.png"
+    im.save(buf)
+    res = prototype(PrototypeInput(document_id="long", levels=[{"document_id": "l", "storage_key": "long.png",
+                                                                 "known_length_m": L}],
+                                   device_rules=_device_rules()), storage=s)
+    svc = res.outputs["services"]
+    first, second = svc["review"]["passes"]
+    sc01 = lambda p: next(c for c in p["checks"] if c["code"] == "SPT-SC-01")  # noqa: E731
+    assert sc01(first)["status"] == "fail"
+    assert sc01(second)["status"] == "pass"
+    assert any(c["check"] == "SPT-SC-09" for c in svc["review"]["corrections"])
+    assert sum(e["device_type"] == "telecom_rack" for e in svc["equipment"]) >= 2

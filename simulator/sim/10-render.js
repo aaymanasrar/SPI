@@ -219,6 +219,14 @@ function deviceParts(d) {
   } else if (t === "wireless_access_point") {
     cyl(0.1, 0.035, white, -0.0175);
     cyl(0.012, 0.005, sys, -0.037);
+  } else if (t === "telecom_rack") {
+    box(0.6, 0.6, 2.0, dark, [0, 0, 1.0]);
+    box(0.5, 0.02, 1.7, sys, [0, -0.305, 1.0]);
+  } else if (t === "fire_alarm_panel") {
+    box(0.45, 0.15, 0.8, sys, [0, 0, 0]);
+    box(0.3, 0.01, 0.12, 0xdfe6ea, [0, -0.08, 0.2]);
+  } else if (t === "access_controller") {
+    box(0.3, 0.1, 0.4, 0x8a9199, [0, 0, 0]);
   } else if (t === "data_outlet") {
     box(0.086, 0.02, 0.086, white, [0, 0, 0]);
     box(0.05, 0.022, 0.02, sys, [0, 0, 0]);
@@ -270,7 +278,7 @@ function deviceScale() { return S.view !== "walk" && $("optBig").checked ? 2.5 :
 function styleDevice(d) {
   var g = G.deviceObjs[d.id];
   if (!g) return;
-  var s = deviceScale();
+  var s = d.equipment ? 1 : deviceScale();
   g.scale.set(s, s, s);
   g.children.forEach(function (m) {
     if (!m.material || m.userData.kind !== "device") return;
@@ -289,6 +297,7 @@ function applyVisibility() {
     if (g) g.visible = !S.hidden[d.system];
   });
   G.labels.forEach(function (l) { l.el.style.display = "none"; });
+  applyServices();
 }
 
 // ---------- framing ----------
@@ -582,7 +591,7 @@ function explodeOffset(storey) {
 }
 
 function updateLabels() {
-  if (!$("optLabels").checked || S.view === "walk") {
+  if (!$("optLabels").checked || S.view === "walk" || (STORY && STORY.kind === "build")) {
     G.labels.forEach(function (l) { l.el.style.display = "none"; });
     return;
   }
@@ -618,6 +627,7 @@ function frame(t) {
   if (!S.result) return;
   if (S.view === "walk") stepWalk(dt);
   drillTick(dt, t);
+  storyTick(dt);
   applyCamera();
   renderer.render(scene3, cam);
   updateLabels();

@@ -18,8 +18,13 @@
       <button class="seg" id="modeCoverage" aria-pressed="false">Coverage</button>
       <button class="seg" id="modeDrill" aria-pressed="false">Fire drill</button>
     </div>
+    <div class="chip" role="group" aria-label="Show me" id="storyChip" style="display:none">
+      <button class="seg" id="playBuild" aria-pressed="false" title="Watch the building go up, layer by layer">Build it</button>
+      <button class="seg" id="playTour" aria-pressed="false" title="A guided tour: outside, inside, the services and the review">Tour</button>
+    </div>
   </div>
 
+  <div id="caption" aria-live="polite"></div>
   <div id="walkHint">Walk: W A S D or arrow keys · drag to look · Shift to hurry · Esc to leave</div>
   <div id="placeHint"></div>
   <div id="legendCov"></div>
@@ -67,6 +72,7 @@
       <label class="chk"><input type="checkbox" id="show-furniture" checked> Furniture</label>
       <label class="chk"><input type="checkbox" id="show-ceilings"> Ceilings</label>
       <label class="chk"><input type="checkbox" id="show-devices" checked> Devices</label>
+      <label class="chk"><input type="checkbox" id="show-cables" checked> Cables</label>
       <label class="chk"><input type="checkbox" id="show-ground" checked> Ground</label>
     </div>
     <div class="row" style="margin-top:6px">
@@ -76,6 +82,11 @@
     <div class="field"><label for="optExplode">Separate the floors</label><input type="range" id="optExplode" min="0" max="6" step="0.5" value="0"></div>
     <div class="field"><label for="optCut">Section cut</label><input type="range" id="optCut" min="0" max="100" step="1" value="100"></div>
     <div class="row" style="margin-top:8px"><button class="btn sm" id="exportGlb">Export 3D model (.glb)</button></div>
+  </section>
+
+  <section class="sec" id="svcSection" style="display:none">
+    <h2>Services &amp; review</h2>
+    <div id="svcInfo"></div>
   </section>
 
   <section class="sec">
