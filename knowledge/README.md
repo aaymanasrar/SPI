@@ -53,6 +53,12 @@ If a value is unknown, it stays unknown. That is a supported state throughout th
 | `historical-projects/` | Completed SmartPage projects with their approved BOQs and quotations — the ground-truth set |
 | `standards-references/` | Applicable Saudi/GCC authority requirements and referenced standards |
 
+The table covers the systems with knowledge so far. Every other SmartPage service (nurse call, BMS,
+LV distribution and the rest of the Company Profile 2026) is registered as a project system by
+migration 0030 and has no knowledge yet. `docs/data-requests/service-coverage.md` lists what each
+one needs; give a new system its own folder here, with the same `rules/` layout, when its first
+source material arrives.
+
 ---
 
 ## How this relates to the database

@@ -1,0 +1,871 @@
+[
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-TG-01",
+  "rule_name": "Infrared thermography interval for electrical equipment (condition-based)",
+  "confidence": "code",
+  "standard_reference": "NFPA 70B-2023 9.2.2 and Table 9.2.2 (numbered Table 10.1.2.1 in the Second Correlating Revision report SCR-4, 2022); row \"All equipment - Infrared thermography\", reference 11.17",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Energized electrical equipment in an electrical maintenance program where manufacturer recommendations are not provided or available and failure would present unacceptable risk to personnel or environment (NFPA 70B 9.2.2).",
+  "value_limit": "Infrared thermography at intervals not greater than: Condition 1 = 12 months; Condition 2 = 12 months; Condition 3 = 6 months (equipment condition per the 70B condition assessment).",
+  "calculation": null,
+  "exceptions": [
+   "Manufacturer recommendations, where provided, govern the interval (70B 9.2.1).",
+   "Interval may be modified per 70B 9.1.2 (maintenance frequency modifications) - not read in detail."
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "NFPA 70B-2022 cycle, Second Correlating Revision report (Second Correlating Revision No. 4, revising Table 9.2.2)",
+  "source_url": "https://docinfofiles.nfpa.org/files/AboutTheCodes/70B/70B_F2022_NEC_AAC_SD_SCRReport.pdf",
+  "verification_note": "Read in the NFPA committee SCR report (pre-publication text for the 2023 edition), not in the published 70B-2023; table number appears as 10.1.2.1 inside the report but the revised 9.2.2 text calls it Table 9.2.2. Condition 1/2/3 definitions (70B 9.2) not read. NFPA 70B-2026 not checked.",
+  "relationships": []
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-TG-02",
+  "rule_name": "Minimum circuit loading during infrared thermography",
+  "confidence": "code",
+  "standard_reference": "NFPA 70B-2023 7.4.4, 7.4.5, 7.4.6 (as summarised in secondary source); 7.2.1.1 (thermographic inspection of connections with nominal current flow per Section 7.4)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Any infrared thermographic inspection performed to satisfy NFPA 70B.",
+  "value_limit": "Perform IR inspection at normal circuit loading; where normal loading is not feasible, loading of not less than 40 percent of normal (nominal) circuit loading is permitted. Circuit loading characteristics shall be documented.",
+  "calculation": null,
+  "exceptions": [
+   "None stated in source; 40% is a permitted fallback, not the target."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "Craig F. Nelson (JM Test Systems), \"Planned Maintenance as a Safety Requirement\" (irinfo.org article PDF, Jan 2024); NFPA SCR-3 for 7.2.1.1",
+  "source_url": "https://irinfo.org/images/articles/pdf/aom_jan-2024.pdf",
+  "verification_note": "Clause 7.4.5 wording was read only as a bullet paraphrase in a trade article (\"minimum 40 percent of normal\"); exact NFPA wording (nominal vs rated load) not verified. 7.2.1.1 text verified in the NFPA SCR report. NFPA 70B-2026 reportedly changes 7.4.5 (continuous monitoring devices) - not checked.",
+  "relationships": []
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-TG-03",
+  "rule_name": "Thermography delta-T severity: comparison between similar components under similar load",
+  "confidence": "code",
+  "standard_reference": "ANSI/NETA MTS-2007 Table 100.18 \"Thermographic Survey Suggested Actions Based on Temperature Rise\" (as reproduced by Fluke with NETA courtesy)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Hot spot evaluated against a similar component (e.g. same terminal on another phase) under similar loading.",
+  "value_limit": "dT 1-3 C: possible deficiency, warrants investigation. dT 4-15 C: indicates probable deficiency, repair as time permits. dT >15 C: major discrepancy, repair immediately.",
+  "calculation": "dT = T(hot component) - T(similar reference component), same load.",
+  "exceptions": [
+   "NETA notes the values are guidelines \"in the absence of consensus standards for dT\"; alternative is the standards-based temperature rating method."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "Fluke application note \"Electrical inspections using thermal imaging\" (J. White, Shermco, for Fluke; 2008/2010), reproducing NETA Table 100.18",
+  "source_url": "https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf",
+  "verification_note": "Edition read is MTS-2007; current NETA MTS/ATS editions (2023/2025) not opened - bands believed unchanged but not verified.",
+  "relationships": []
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-TG-04",
+  "rule_name": "Thermography delta-T severity: comparison with ambient air",
+  "confidence": "code",
+  "standard_reference": "ANSI/NETA MTS-2007 Table 100.18 (over-ambient column)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Hot spot evaluated against ambient air temperature (no similar component available).",
+  "value_limit": "dT 1-10 C: possible deficiency, warrants investigation. 11-20 C: probable deficiency, repair as time permits. 21-40 C: monitor until corrective measures can be accomplished. >40 C: major discrepancy, repair immediately.",
+  "calculation": "dT = T(component) - T(ambient air).",
+  "exceptions": [
+   "Heating is roughly proportional to I^2; load at time of scan strongly affects dT (see SPT-TG-02)."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "Fluke application note reproducing NETA Table 100.18 (ANSI/MTS-07)",
+  "source_url": "https://media.fluke.com/e5fe5900-3285-4e45-8896-b10600678538_original%20file.pdf",
+  "verification_note": "Same caveats as SPT-TG-03. Saudi ambient (often >40 C in outdoor/unconditioned rooms) does not change dT bands but affects absolute temperature limits - not addressed by source.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-TG-03",
+    "kind": "refines",
+    "note": "Second column of the same NETA table; use when no similar-component reference exists."
+   }
+  ]
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-TG-05",
+  "rule_name": "Thermography method: covers removed, dT to reference recorded",
+  "confidence": "code",
+  "standard_reference": "NFPA 70B-2023 7.4.1, 7.4.2, 7.4.3",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Infrared thermographic inspection of electrical equipment.",
+  "value_limit": "7.4.1: thermography used to verify dT of similar components under similar loading and between components and ambient air. 7.4.2: remove covers to provide clear line of sight to the equipment scanned. 7.4.3: document temperature differences between area of concern and reference area.",
+  "calculation": null,
+  "exceptions": [
+   "IR windows / viewing panes are commonly used instead of removing covers - acceptability under 7.4.2 not verified."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "FLIR \"Reviewing the Specific Thermography Regulations within NFPA 70B 2023\" and C.F. Nelson irinfo article (both quote 7.4.x)",
+  "source_url": "https://irinfo.org/images/articles/pdf/aom_jan-2024.pdf",
+  "verification_note": "Clause text read only as quoted/paraphrased by FLIR and irinfo; not read in NFPA text. Removing covers on energized gear triggers NFPA 70E/arc-flash PPE requirements (not researched here).",
+  "relationships": []
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-IR-01",
+  "rule_name": "Minimum insulation resistance of LV installation circuits (IEC 60364-6 Table 6A)",
+  "confidence": "code",
+  "standard_reference": "IEC 60364-6:2006 (Ed.1) 61.3.3 and Table 6A",
+  "jurisdiction_overlay": "not verified (SBC 401 is understood to be IEC 60364-based but its verification clause was not opened)",
+  "condition_text": "Initial verification of each circuit of a low-voltage installation, appliances disconnected, measured between live conductors and the protective conductor connected to earth (live conductors may be connected together).",
+  "value_limit": "SELV and PELV: test 250 V d.c., IR >= 0.5 MOhm. Up to and including 500 V (incl. FELV): test 500 V d.c., IR >= 1.0 MOhm. Above 500 V: test 1000 V d.c., IR >= 1.0 MOhm.",
+  "calculation": null,
+  "exceptions": [
+   "Where SPDs or other equipment cannot reasonably be disconnected (e.g. socket-outlets with SPD), test voltage for that circuit may be reduced to 250 V d.c. but IR must be at least 1 MOhm.",
+   "National deviation: China and Spain use 0.5 MOhm for circuits up to 500 V (Note 5).",
+   "Table 6A also applies to non-earthed protective conductors to earth."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "IEC 60364-6:2006 Low-voltage electrical installations - Part 6: Verification (iTeh preview copy)",
+  "source_url": "https://cdn.standards.iteh.ai/samples/10983/c821d9a245fe414884acbb16a57182bf/IEC-60364-6-2006.pdf",
+  "verification_note": "Edition read is 2006; IEC 60364-6:2016 exists and may differ (not opened). Note 4: values are usually much higher; evident differences need investigation.",
+  "relationships": []
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-IR-02",
+  "rule_name": "NETA acceptance IR values for electrical apparatus (Table 100.1)",
+  "confidence": "code",
+  "standard_reference": "ANSI/NETA ATS-2017 / MTS-2015 Table 100.1 \"Insulation Resistance Test Values - Electrical Apparatus and Systems\" (other than transformer and motor windings), at 20 C",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Acceptance/maintenance IR test of switchgear, busway, cables and other apparatus where no manufacturer data or consensus standard applies.",
+  "value_limit": "Nominal rating -> min DC test voltage / recommended min IR: 250 V -> 500 V / 25 MOhm; 600 V -> 1000 V / 100 MOhm; 1000 V -> 1000 V / 100 MOhm; 2500 V -> 1000 V / 500 MOhm; 5000 V -> 2500 V / 1500 MOhm; 8000 V -> 2500 V / 2500 MOhm; 15000 V -> 2500 V / 5000 MOhm; 25000 V -> 5000 V / 10000 MOhm; 34500 V and above -> 5000 V / 100000 MOhm.",
+  "calculation": "Correct readings to 20 C before comparing (temperature correction table not read).",
+  "exceptions": [
+   "Values are \"representative\"; use in the absence of consensus standards / manufacturer data."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "TestGuy forum article reproducing ANSI/NETA ATS-2017 & MTS-2015 Tables 100.1 and 100.5",
+  "source_url": "https://forum.testguy.net/content/240",
+  "verification_note": "Secondary reproduction only. A search snippet gave 1000 MOhm for the 5000 V row whereas the TestGuy page reads 1500 MOhm - check against ANSI/NETA ATS-2025. Edition ATS-2025 not opened.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-IR-01",
+    "kind": "conflicts",
+    "note": "For <=500 V circuits IEC 60364-6 Table 6A minimum is 1.0 MOhm at 500 V d.c.; NETA Table 100.1 recommends 100 MOhm at 1000 V d.c. for 600 V-class apparatus. IEC is the code pass/fail floor for installations; NETA is an acceptance-quality target for apparatus. State which governs in the ITP."
+   }
+  ]
+ },
+ {
+  "system_code": "mv_substations",
+  "rule_code": "SPT-IR-03",
+  "rule_name": "NETA transformer winding IR values (Table 100.5)",
+  "confidence": "code",
+  "standard_reference": "ANSI/NETA ATS-2017 / MTS-2015 Table 100.5 \"Transformer Insulation Resistance\"",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Acceptance/maintenance IR test of transformer windings (winding-winding and winding-ground).",
+  "value_limit": "Coil rating 0-600 V: test 1000 V d.c., min 100 MOhm (liquid-filled) / 500 MOhm (dry-type). 601-5000 V: 2500 V d.c., 1000 MOhm / 5000 MOhm. Above 5000 V: 5000 V d.c., 5000 MOhm / 25000 MOhm.",
+  "calculation": null,
+  "exceptions": [
+   "Manufacturer factory test values take precedence where available (not stated in source; practice)."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "TestGuy forum article reproducing NETA Tables 100.1 and 100.5",
+  "source_url": "https://forum.testguy.net/content/240",
+  "verification_note": "Page layout garbled; column mapping (liquid vs dry) read as presented. Verify against ANSI/NETA ATS-2025.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-MV-02",
+    "kind": "agrees",
+    "note": "Different parameter (IR) for the same transformer equipment; no value overlap."
+   }
+  ]
+ },
+ {
+  "system_code": "lv_distribution",
+  "rule_code": "SPT-IR-04",
+  "rule_name": "Polarization index and dielectric absorption ratio acceptance",
+  "confidence": "spec",
+  "standard_reference": "Manufacturer guidance citing IEEE Std 43-2013 (PI = R10min/R1min; DAR = R60s/R30s)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Time-resistance IR tests on motors, cables and dry insulation systems where trending or acceptance by ratio is required.",
+  "value_limit": "PI < 2.0: problem; 2.0-4.0: good; > 4.0: excellent. DAR < 1.25 indicates poor insulation. Per IEEE 43-2013, when 1-minute IR at 40 C exceeds 5000 MOhm, PI is not recommended as an assessment tool.",
+  "calculation": "PI = IR(10 min) / IR(1 min); DAR = IR(60 s) / IR(30 s).",
+  "exceptions": [
+   "IEEE 43 class-specific minimum PI (e.g. 1.5 for Class A) not verified from a source."
+  ],
+  "severity": "warning",
+  "source_kind": "secondary",
+  "source_title": "AEMC Instruments (Chauvin Arnoux) \"Insulation Testing Quick Reference Guide\"",
+  "source_url": "https://www.aemc.com/userfiles/files/resources/webinars/Insulation_Testing_Quick_Reference_Guide.pdf",
+  "verification_note": "IEEE 43-2013 itself not opened (IEEE lists it Inactive-Reserved since 2024). Megger guide versions label the 2-4 band \"Good\" or \"Okay\" - not opened directly (403).",
+  "relationships": []
+ },
+ {
+  "system_code": "cabling_containment",
+  "rule_code": "SPT-IR-05",
+  "rule_name": "Owner-spec IR acceptance for 600 V power cables (example of stricter project criterion)",
+  "confidence": "spec",
+  "standard_reference": "University of Michigan Design Guideline 26 08 00 \"Electrical Acceptance Tests\" (March 2014)",
+  "jurisdiction_overlay": "not applicable (US owner specification, used only as a sourced example of a project criterion)",
+  "condition_text": "Where the project specification adopts owner-style cable acceptance tests (600 V power cables No. 4 AWG and larger).",
+  "value_limit": "1000 V d.c. megger test between each pair of conductors and each conductor to ground, 15 s or until stable; IR >= 100 MOhm in one minute or less; lowest reading within 20 percent of highest (balance requirement waived if all readings > 1000 MOhm). MV 15 kV cables: 2500 V d.c. megger before and after DC hipot.",
+  "calculation": null,
+  "exceptions": [
+   "Only where the project specification adopts it; not a code requirement."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "University of Michigan AEC Design Guidelines, DG 26 08 00 Electrical Acceptance Tests",
+  "source_url": "https://umaec.umich.edu/desguide/tech/26/DG260800.pdf",
+  "verification_note": "US university owner spec; included because it gives a numeric balance criterion not found in IEC/NETA sources read. DC hipot on MV XLPE cable is discouraged by many current standards (not researched).",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-IR-02",
+    "kind": "agrees",
+    "note": "100 MOhm at 1000 V d.c. matches NETA Table 100.1 600 V row."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-LB-01",
+  "rule_name": "NFPA 110 monthly generator exercise loading",
+  "confidence": "code",
+  "standard_reference": "NFPA 110-2019 8.4.2, 8.4.2.1, 8.4.2.2; Annex A.8.4.2 (wet stacking)",
+  "jurisdiction_overlay": "not verified (SBC 801 is said to reference NFPA standards; adoption of NFPA 110 not checked)",
+  "condition_text": "Generator sets in service in an EPSS.",
+  "value_limit": "Exercise at least once monthly for a minimum of 30 minutes using either (1) loading that maintains the minimum exhaust gas temperatures recommended by the manufacturer, or (2) operating temperature conditions and not less than 30 percent of the EPS standby nameplate kW rating. Equivalent test loads shall be automatically replaced by emergency loads on failure of the primary source.",
+  "calculation": "Minimum test kW = 0.30 x standby nameplate kW.",
+  "exceptions": [
+   "Date/time decided by owner (8.4.2.1)."
+  ],
+  "severity": "error",
+  "source_kind": "secondary",
+  "source_title": "NFPA 110-2019 Standard for Emergency and Standby Power Systems (copy posted on archive.org; licensed copy, not an official public-law posting)",
+  "source_url": "https://archive.org/download/nfpa-110-2019-standard-for-emergency-and-standby-power-systems/nfpa-110-2019-standard-for-emergency-and-standby-power-systems_djvu.txt",
+  "verification_note": "Text read from an archive.org OCR of a licensed NFPA 110-2019 copy; legitimacy of posting doubtful - verify against an official copy. NFPA 110-2022/2025 not checked.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-GN-02",
+    "kind": "refines",
+    "note": "Maintenance testing applies to the EPSS levels defined in SPT-GN-02."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-LB-02",
+  "rule_name": "Annual supplemental load bank test where monthly loading is not achieved (diesel)",
+  "confidence": "code",
+  "standard_reference": "NFPA 110-2019 8.4.2.3",
+  "jurisdiction_overlay": "not verified",
+  "condition_text": "Diesel EPS installations that do not meet 8.4.2 (monthly 30% or exhaust-temperature loading).",
+  "value_limit": "Exercise monthly with the available EPSS load AND annually with supplemental loads at not less than 50 percent of nameplate kW for 30 continuous minutes and not less than 75 percent of nameplate kW for 1 continuous hour, total not less than 1.5 continuous hours.",
+  "calculation": "Load bank size >= 0.75 x nameplate kW minus building load available during test.",
+  "exceptions": [
+   "Applies to diesel only; spark-ignited sets are not covered by 8.4.2.3."
+  ],
+  "severity": "error",
+  "source_kind": "secondary",
+  "source_title": "NFPA 110-2019 (archive.org copy)",
+  "source_url": "https://archive.org/download/nfpa-110-2019-standard-for-emergency-and-standby-power-systems/nfpa-110-2019-standard-for-emergency-and-standby-power-systems_djvu.txt",
+  "verification_note": "The brief cited a 25/50/75% 2-hour sequence (older editions); the 2019 text read is 50% x 30 min + 75% x 60 min = 1.5 h. Check the edition adopted for the project.",
+  "relationships": []
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-LB-03",
+  "rule_name": "Level 1 EPSS 36-month duration test",
+  "confidence": "code",
+  "standard_reference": "NFPA 110-2019 8.4.9 to 8.4.9.7",
+  "jurisdiction_overlay": "not verified",
+  "condition_text": "Level 1 EPSS (see SPT-GN-02).",
+  "value_limit": "Test at least once every 36 months, continuously for the duration of its assigned Class, but may terminate after 4 continuous hours where Class > 4 h. Initiated via ATS test functions or opening normal supply to all ATSs. Minimum load (diesel): not less than 30 percent of nameplate kW (supplemental load bank permitted) or loading that maintains manufacturer minimum exhaust gas temperature; spark-ignited: available EPSS load. Where combined with the annual load bank test, last hour at not less than 75 percent of nameplate kW.",
+  "calculation": null,
+  "exceptions": [
+   "May be combined with one monthly (8.4.2) and one annual (8.4.2.3) test as a single test (8.4.9.6).",
+   "Power interruption to non-EPSS loads not required (8.4.9.4)."
+  ],
+  "severity": "error",
+  "source_kind": "secondary",
+  "source_title": "NFPA 110-2019 (archive.org copy)",
+  "source_url": "https://archive.org/download/nfpa-110-2019-standard-for-emergency-and-standby-power-systems/nfpa-110-2019-standard-for-emergency-and-standby-power-systems_djvu.txt",
+  "verification_note": "Same copy caveat as SPT-LB-01. \"3-year 4-hour test\" in brief confirmed as 36 months / Class duration capped at 4 h.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-GN-03",
+    "kind": "refines",
+    "note": "Test duration depends on the Class assigned in SPT-GN-03 (capped at 4 h)."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-LB-04",
+  "rule_name": "On-site acceptance: 2-hour full-load test with stepped loading",
+  "confidence": "code",
+  "standard_reference": "NFPA 110-2019 7.13.4.2, 7.13.4.3, 7.13.4.3.1 to 7.13.4.3.3",
+  "jurisdiction_overlay": "not verified",
+  "condition_text": "Initial acceptance (commissioning) test of a new EPSS installation.",
+  "value_limit": "After the initial start/transfer test and >= 5 min cool-down, apply a 2-hour full-load test: building load supplemented by load bank to 100 percent of nameplate kW less site derating. Loading sequence: >= 30 percent for first 30 min, >= 50 percent for next 30 min, 100 percent for next 60 min. Coolant temperature shall stabilise at least 30 min before end of test. Unity PF permitted on site if manufacturer did rated-PF tests before shipment; paralleled units may be tested individually.",
+  "calculation": "Load bank kW = nameplate kW x site derating - building load available.",
+  "exceptions": [],
+  "severity": "error",
+  "source_kind": "secondary",
+  "source_title": "NFPA 110-2019 (archive.org copy)",
+  "source_url": "https://archive.org/download/nfpa-110-2019-standard-for-emergency-and-standby-power-systems/nfpa-110-2019-standard-for-emergency-and-standby-power-systems_djvu.txt",
+  "verification_note": "ISO 8528-6 acceptance test methods (brief) were NOT sourced - see gaps.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-GN-01",
+    "kind": "agrees",
+    "note": "Full-load test at nameplate (standby) kW less site derating; rating basis per SPT-GN-01."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-LB-05",
+  "rule_name": "Owner-spec commissioning load bank test (example: 100% for 120 min)",
+  "confidence": "spec",
+  "standard_reference": "University of Michigan DG 26 08 00 Electrical Acceptance Tests (March 2014), Engine-Generators and ATS",
+  "jurisdiction_overlay": "not applicable (US owner specification example)",
+  "condition_text": "Where the project specification requires owner-style generator acceptance testing.",
+  "value_limit": "Load bank test with a load bank rated at 100 percent of full generator output for at least 120 minutes; 1000 V d.c. megger on generator windings, generator breaker, ATS power portions and interconnecting wiring; ATS functional test by opening normal power to each ATS in turn.",
+  "calculation": null,
+  "exceptions": [
+   "Owner specification only."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "University of Michigan DG 26 08 00",
+  "source_url": "https://umaec.umich.edu/desguide/tech/26/DG260800.pdf",
+  "verification_note": "Owner practice; agrees in duration with NFPA 110 7.13.4.3 but without the stepped sequence.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-LB-04",
+    "kind": "agrees",
+    "note": "Both require 2 h (120 min) at full load; NFPA adds 30/50/100% stepping and derating."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-SY-01",
+  "rule_name": "Synchronising limits by aggregate rating (IEEE 1547 table)",
+  "confidence": "code",
+  "standard_reference": "IEEE Std 1547-2018 synchronization parameter limits (same three-band table as IEEE 1547-2003 5.1.2) - as reproduced in secondary source",
+  "jurisdiction_overlay": "not verified (SEC Distribution Code / SERA DG connection rules not opened)",
+  "condition_text": "Synchronous closing of a generator / DER onto the utility (area EPS) at the point of common coupling.",
+  "value_limit": "Aggregate rating < 500 kVA: dF 0.3 Hz, dV 10 %, d-phase 20 deg. 500-1500 kVA: 0.2 Hz, 5 %, 15 deg. > 1500 kVA: 0.1 Hz, 3 %, 10 deg.",
+  "calculation": null,
+  "exceptions": [
+   "IEEE 1547 governs DER-to-utility interconnection, not generator-to-generator paralleling on an islanded bus (use SPT-SY-02/03).",
+   "Large synchronous units may use IEEE 67 / C50.12-13 criteria (per NREL slides seen in search, not opened)."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "Al-Karsani & Khanbaghi, \"Autonomous and Distributed Synchronization and Restoration of an Islanded Network of Microgrids\", arXiv:2511.05779v3, Table I",
+  "source_url": "https://arxiv.org/pdf/2511.05779",
+  "verification_note": "IEEE 1547-2018 not opened; table number (Table 5) and band boundaries (<= or <) not verified. Saudi utility interconnection requirements not checked.",
+  "relationships": []
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-SY-02",
+  "rule_name": "Generator paralleling synchronising window (manufacturer)",
+  "confidence": "spec",
+  "standard_reference": "Cummins white paper \"Considerations when Paralleling Generating Sets\" (Power Topic #5410679), section 2.3",
+  "jurisdiction_overlay": "not applicable",
+  "condition_text": "Paralleling generator sets to a common bus or to utility (slip-frequency or phase-lock synchronising).",
+  "value_limit": "Closing transient current should not exceed 50 percent of the in-going generator rated current. Suggested settings: frequency match within 0.1 Hz; rate of change of frequency 0.1 Hz/s; voltage match < 1 %; maximum phase angle \"< 10%\" (as printed - degrees intended). Incoming set slightly faster than bus and voltage equal or higher than bus (export kW and lagging kVAr on closing).",
+  "calculation": null,
+  "exceptions": [
+   "Utility-specific interconnection limits override (see SPT-SY-01)."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Cummins Power Generation white paper, R. Patrick",
+  "source_url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0056622.pdf",
+  "verification_note": "Phase-angle limit printed as \"< 10%\"; interpreted as 10 electrical degrees - confirm with manufacturer.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-SY-01",
+    "kind": "refines",
+    "note": "Cummins window (0.1 Hz, <1 %, <10 deg) is tighter than or equal to the IEEE 1547 >1500 kVA band (0.1 Hz, 3 %, 10 deg) and much tighter than the <500 kVA band."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-SY-03",
+  "rule_name": "Sync-check relay (ANSI 25) across every paralleling breaker",
+  "confidence": "spec",
+  "standard_reference": "Generator paralleling switchgear presentation, IEEE San Francisco IAS chapter (Oct 2009)",
+  "jurisdiction_overlay": "not applicable",
+  "condition_text": "Any breaker used to parallel a generator with another generator or with the utility.",
+  "value_limit": "A sync check relay (25) must be connected across each circuit breaker to be synchronised; breaker close permitted only when voltage, frequency and phase angle are within limits. Generator-generator: typical settings 5 % voltage (range 1-30 %), 10 electrical degrees (range 0-20). Utility paralleling: typical max 0.1 Hz slip, +/-5 electrical degrees, +/-3 % voltage.",
+  "calculation": null,
+  "exceptions": [
+   "Settings are typical, not mandatory; final settings from protection study."
+  ],
+  "severity": "warning",
+  "source_kind": "secondary",
+  "source_title": "IEEE SF Bay Area IAS chapter archived presentation 2009_10 (generator paralleling switchgear)",
+  "source_url": "https://ewh.ieee.org/r6/san_francisco/ias/archive/pdf/archived_presentations/2009_10_IAS_Presentation.pdf",
+  "verification_note": "Presenter/company not legible in extracted text. Not a standard.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-SY-02",
+    "kind": "agrees",
+    "note": "Utility-paralleling 0.1 Hz slip matches Cummins 0.1 Hz; phase window 5 deg (utility) / 10 deg (gen-gen) vs Cummins 10."
+   }
+  ]
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-SY-04",
+  "rule_name": "Reverse power (ANSI 32) protection for paralleled generators",
+  "confidence": "spec",
+  "standard_reference": "Generator paralleling switchgear presentation, IEEE SF IAS chapter (Oct 2009)",
+  "jurisdiction_overlay": "not applicable",
+  "condition_text": "Every generator operating in parallel; utility feeder where export is not permitted.",
+  "value_limit": "One reverse power relay per generator (and per utility feeder if no export). Typical generator setting 5 percent of generator kW rating with 2 s delay; utility feeder typically 5 % of feeder size but usually not less than 100 kW.",
+  "calculation": null,
+  "exceptions": [
+   "Settings per protection study."
+  ],
+  "severity": "warning",
+  "source_kind": "secondary",
+  "source_title": "IEEE SF IAS chapter presentation 2009_10",
+  "source_url": "https://ewh.ieee.org/r6/san_francisco/ias/archive/pdf/archived_presentations/2009_10_IAS_Presentation.pdf",
+  "verification_note": "Typical values only.",
+  "relationships": []
+ },
+ {
+  "system_code": "generators",
+  "rule_code": "SPT-SY-05",
+  "rule_name": "Load sharing method must be declared for paralleled sets",
+  "confidence": "spec",
+  "standard_reference": "Cummins white paper Power Topic #5410679 sections 5-8; IEEE SF IAS presentation 2009 (kW/kVAr load sharing)",
+  "jurisdiction_overlay": "not applicable",
+  "condition_text": "Two or more generator sets paralleled on a common bus.",
+  "value_limit": "kW sharing by governor (fuel) and kVAr sharing by AVR (excitation); method shall be isochronous kW + kVAr sharing or droop, and governors/AVRs and load-share controls must be compatible. With isochronous sharing, load balance is set as percentage of each set rating; AVR must accept cross-current/load-share input.",
+  "calculation": null,
+  "exceptions": [
+   "No numeric sharing tolerance was found in sources read."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Cummins white paper \"Considerations when Paralleling Generating Sets\"",
+  "source_url": "https://mart.cummins.com/imagelibrary/data/assetfiles/0056622.pdf",
+  "verification_note": "No percentage tolerance for kW/kVAr imbalance sourced (gap).",
+  "relationships": []
+ },
+ {
+  "system_code": "knx_eib",
+  "rule_code": "SPT-KX-01",
+  "rule_name": "KNX TP devices per line segment (TP1-64 vs TP1-256)",
+  "confidence": "code",
+  "standard_reference": "KNX Standard (ISO/IEC 14543-3 / EN 50090) TP1 topology, as stated by KNX Association news 10 Jul 2019",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Every KNX TP1 line segment.",
+  "value_limit": "Legacy TP1-64: max 64 devices per line segment (including line coupler). TP1-256: up to 256 devices on a single line without line repeaters. Mixed: (4 x M) + N < 257 where M = number of TP1-64 devices and N = number of TP1-256 devices. Power-supply load calculation still governs (a 640 mA PSU typically still limits a line to about 64 devices).",
+  "calculation": "(4 x M_TP1-64) + N_TP1-256 < 257; also sum of device bus currents <= PSU rated current.",
+  "exceptions": [
+   "Installations erected before 2019: leave topology untouched, do not exceed 64 per segment (per KNX guidance quoted in secondary sources, not verified)."
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "KNX Association, \"The New KNX TP1-256 Topology: more devices and fewer line repeaters\" (news, 10 Jul 2019)",
+  "source_url": "https://knx.org/news/new-knx-tp1-256-topology-more-devices-and-fewer-line-repeaters",
+  "verification_note": "KNX specification text (Volume 3 / Installation) not opened; news article is from KNX Association. EN 50090 / ISO/IEC 14543-3 clause not read.",
+  "relationships": []
+ },
+ {
+  "system_code": "knx_eib",
+  "rule_code": "SPT-KX-02",
+  "rule_name": "KNX TP line repeaters and maximum line size",
+  "confidence": "spec",
+  "standard_reference": "Gira Area/line coupler 1023 00 product documentation (11.02.2013), Topology section",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Extending a TP1-64 line beyond 64 devices.",
+  "value_limit": "Line repeaters create max 4 line segments of up to 64 devices each; max 3 line repeaters in parallel per line, giving max 256 devices in a line (including LRs). Each line/segment has its own power supply and is electrically isolated. Line repeaters must be connected in parallel because telegrams pass max 6 couplers (LR-LC-BC-BC-LC-LR).",
+  "calculation": null,
+  "exceptions": [
+   "TP1-256 devices remove the need for repeaters (SPT-KX-01)."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Gira KNX/EIB Product documentation, Area/line coupler Order No. 1023 00",
+  "source_url": "https://partner.gira.com/data3/10233390.pdf",
+  "verification_note": "Manufacturer document; KNX Association calls repeaters a legacy solution (2019).",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-KX-01",
+    "kind": "agrees",
+    "note": "4 x 64 = 256 matches the TP1-256 maximum."
+   }
+  ]
+ },
+ {
+  "system_code": "knx_eib",
+  "rule_code": "SPT-KX-03",
+  "rule_name": "KNX topology: lines per area and areas per installation",
+  "confidence": "spec",
+  "standard_reference": "Gira Area/line coupler 1023 00 documentation; Siemens Desigo 6.3 Basic Documentation (KNX architecture)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "KNX TP installations with more than one line.",
+  "value_limit": "Up to 15 lines grouped into an area via line couplers; up to 15 areas interconnected via backbone couplers on the backbone line. Physical address A.L.D with 0<=A<=15, 0<=L<=15, 1<=D<=255. Each line and each area (main line) must have its own bus power supply.",
+  "calculation": "Max lines = 15 areas x (15 lines + main line).",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Gira 1023 00 product documentation; Siemens Desigo CM110664en_11",
+  "source_url": "https://partner.gira.com/data3/10233390.pdf",
+  "verification_note": "KNX IP routers can replace couplers (not researched).",
+  "relationships": []
+ },
+ {
+  "system_code": "knx_eib",
+  "rule_code": "SPT-KX-04",
+  "rule_name": "KNX TP cable distance limits",
+  "confidence": "spec",
+  "standard_reference": "MEAN WELL KNX-20E-640 Installation Manual; Siemens PXC4/5/7 planning (KNX PL-Link, external PSU)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Each KNX TP line / line segment with external bus power supply.",
+  "value_limit": "Max 64 bus devices per segment; power supply to furthest bus device <= 350 m (cable length); between any two bus devices <= 700 m; total bus line length <= 1000 m including all segments. Two external PSUs on the same line: min 200 m apart (Siemens; 0 m allowed only for specific Siemens modules); max 2 external supplies per line (Siemens PL-Link).",
+  "calculation": "Sum of cable lengths of the segment <= 1000 m; check PSU-to-device <= 350 m and device-to-device <= 700 m.",
+  "exceptions": [
+   "Siemens PL-Link with internal supply only: 80 m limits apply."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "MEAN WELL KNX-20E-640 Installation Manual; Siemens A6V13054435 PXC planning",
+  "source_url": "https://lib.pulsar.pl/doc/meanwell/instruction/knx-20_EN.pdf",
+  "verification_note": "Values are manufacturer statements of KNX TP limits; KNX Association installation spec not opened. Sources differ on whether 1000 m is per segment or per line.",
+  "relationships": []
+ },
+ {
+  "system_code": "knx_eib",
+  "rule_code": "SPT-KX-05",
+  "rule_name": "KNX bus is SELV ~30 V DC: no mains on bus/extension terminals",
+  "confidence": "spec",
+  "standard_reference": "Gira 1023 00 technical data (rated voltage KNX DC 21...32 V SELV); MEAN WELL KNX-20E-640 (SELV); Siemens UP 511S32 data sheet",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "All KNX TP bus wiring and device low-voltage inputs.",
+  "value_limit": "KNX bus rated voltage DC 21-32 V SELV. Never connect mains (230 V) or other external voltages to bus or extension inputs - this jeopardises SELV of the entire KNX system.",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Gira 1023 00 product documentation; Siemens UP 511S32 data sheet",
+  "source_url": "https://partner.gira.com/data3/10233390.pdf",
+  "verification_note": "SELV requirement of EN 50090-2-2 not opened directly.",
+  "relationships": []
+ },
+ {
+  "system_code": "knx_eib",
+  "rule_code": "SPT-KX-06",
+  "rule_name": "Separation of KNX bus from 230 V mains conductors",
+  "confidence": "spec",
+  "standard_reference": "Siemens UP 511S32 data sheet (binary input, KNX connection)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Where KNX bus / SELV inputs and 230 V load conductors share boxes, panels or routes.",
+  "value_limit": "Keep low-voltage lines (bus and extension inputs) and 230 V load lines at least 4 mm apart. Do not place bus terminals and mains terminals together in the same connection box; use a device socket with a rigid partition or separate sockets.",
+  "calculation": null,
+  "exceptions": [
+   "Higher separation may be required by EN 50174-2 / project spec for data segregation (see SPT-CT-03)."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Siemens UP 511S32 data sheet",
+  "source_url": "https://sid.siemens.com/r/A6V12632887/17849640971___en-US_20038365451",
+  "verification_note": "Device-specific instruction; KNX installation guideline (sheathing bus cable up to the terminals in shared DBs) seen only in a Scribd snippet, not opened.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-CT-03",
+    "kind": "refines",
+    "note": "SPT-CT-03 gives data/power segregation distances for IT cabling; KNX device rule is a 4 mm conductor clearance at terminations, not a route separation."
+   }
+  ]
+ },
+ {
+  "system_code": "aircraft_ground_power",
+  "rule_code": "SPT-GP-01",
+  "rule_name": "400 Hz power quality at aircraft (MIL-STD-704F Table I)",
+  "confidence": "code",
+  "standard_reference": "MIL-STD-704F Table I \"AC normal operation characteristics - 400 Hertz\" (see 5.2.3)",
+  "jurisdiction_overlay": "not verified (GACA requirements not opened)",
+  "condition_text": "AC power delivered to aircraft utilization equipment (115/200 V, 400 Hz) - GPU output measured at the aircraft end of the cable.",
+  "value_limit": "Steady-state voltage 108.0-118.0 V rms; voltage unbalance 3.0 V rms max; phase difference 116-124 deg; distortion factor 0.05 max; crest factor 1.31-1.51; DC component +/-0.10 V; steady-state frequency 393-407 Hz.",
+  "calculation": null,
+  "exceptions": [
+   "MIL-STD-704 section 4.3 \"External power source requirement\" adds GPU-specific requirements (not read)."
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "MIL-STD-704F (emilspec.com mirror, page 18)",
+  "source_url": "https://SystemsEngineeringStandardsAndSpecif.emilspec.com/MIL-STD-704/page18.html",
+  "verification_note": "Read on a third-party mirror with flattened layout; values matched to labels by order. MIL-STD-704F Change 1 (2016) not checked. ISO 6858, SAE ARP5015, AS5132 and BS 2G 219 were NOT opened (paywalled).",
+  "relationships": []
+ },
+ {
+  "system_code": "aircraft_ground_power",
+  "rule_code": "SPT-GP-02",
+  "rule_name": "Solid-state 400 Hz converter output THD and modulation",
+  "confidence": "code",
+  "standard_reference": "UFGS 26 35 43 (Aug 2021, Chg 1 05/24) 2.1.1.13, 2.1.1.14, 2.1.1.15",
+  "jurisdiction_overlay": "not applicable (US DoD guide specification; adopt by project spec)",
+  "condition_text": "Specifying a 400 Hz solid-state frequency converter for aircraft ground power.",
+  "value_limit": "Crest factor 1.31-1.51 over the load range. Output voltage THD (balanced load): <= 3 % linear loads, <= 5 % non-linear loads (L-L and L-N); max single harmonic <= 2 % (linear) / 3 % (non-linear). Unbalanced (15 %) linear load: THD <= 4 % L-N. Output voltage amplitude modulation <= 0.5 % of nominal, no load to full load.",
+  "calculation": null,
+  "exceptions": [
+   "Bracketed defaults in UFGS may be edited by the designer; note says lower THD should only be specified for documented needs."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "UFGS 26 35 43 400-Hertz (Hz) Solid State Frequency Converter (WBDG)",
+  "source_url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2035%2043.pdf",
+  "verification_note": "Guide spec (confidence code = published government spec). Saudi/GACA equivalents not checked.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-GP-01",
+    "kind": "refines",
+    "note": "UFGS note states these THD values meet MIL-STD-704 (distortion factor 0.05)."
+   }
+  ]
+ },
+ {
+  "system_code": "aircraft_ground_power",
+  "rule_code": "SPT-GP-03",
+  "rule_name": "400 Hz converter voltage, frequency and phase-angle regulation",
+  "confidence": "code",
+  "standard_reference": "UFGS 26 35 43 2.1.1.6, 2.1.1.17, 2.1.1.18, 2.1.1.19",
+  "jurisdiction_overlay": "not applicable (US DoD guide specification)",
+  "condition_text": "Specifying a 400 Hz frequency converter for aircraft.",
+  "value_limit": "Output 200Y/115 V, 3-phase, 400 Hz, grounded, adjustable +/-10 % of rated voltage; voltage and frequency within the MIL-STD-704 normal operating envelope (Figures 3 and 5), steady-state voltage also per MIL-STD-704 4.3. Frequency within +/-0.5 % for all operating conditions, independent of supply frequency and load. Phase displacement 120 deg +/-2 deg balanced, +/-4 deg with 15 % unbalanced load. Transient recovery per MIL-STD-704, measured at the load end of the cable.",
+  "calculation": null,
+  "exceptions": [
+   "Shipboard-simulation benches use MIL-STD-1399-300 Type III (440 V ungrounded) instead."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "UFGS 26 35 43 (WBDG)",
+  "source_url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2035%2043.pdf",
+  "verification_note": "Commercial GPUs often state tighter values (e.g. Dynapower: voltage balance +/-1 %, harmonic content 1.5 % max) - manufacturer data, not requirement.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-GP-01",
+    "kind": "agrees",
+    "note": "+/-0.5 % of 400 Hz = 398-402 Hz, inside MIL-STD-704 393-407 Hz."
+   }
+  ]
+ },
+ {
+  "system_code": "aircraft_ground_power",
+  "rule_code": "SPT-GP-04",
+  "rule_name": "400 Hz cable voltage drop: line drop compensation and calculation",
+  "confidence": "code",
+  "standard_reference": "UFGS 26 35 43 Part 1 note (voltage drop calculations per UFC 3-501-01), 2.1.6 Automatic Line Drop Compensation, 2.2 Aircraft Power Cable Assembly",
+  "jurisdiction_overlay": "not applicable (US DoD guide specification)",
+  "condition_text": "Design of 400 Hz distribution and aircraft servicing cables.",
+  "value_limit": "Provide Basis-of-Design calculations including voltage drops (\"very critical in 400 Hz systems\"). Converter shall provide automatic line drop compensation adjustable 0-10 %. Aircraft cable: SAE AS7974 / AS5756/6 7-conductor (2xA, 2xB, 2xC around centre neutral, twisted, single jacket); banded cables NOT permitted for 400 Hz (excessive phase unbalance and voltage drop). Navy default: 260 A cable 32 m for 90 kW, 180 A 32 m for 45 kW converters.",
+  "calculation": "Voltage at aircraft = converter output - I x (R + jX at 400 Hz) x length; result must stay within SPT-GP-01 limits after compensation (method per UFC 3-501-01, not read).",
+  "exceptions": [
+   "Cable lengths/amperages per project and aircraft type."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "UFGS 26 35 43 (WBDG)",
+  "source_url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2035%2043.pdf",
+  "verification_note": "No numeric max voltage-drop percentage was found; UFC 3-501-01 not opened. Reactance at 400 Hz is ~6.7x the 60 Hz value (physics, not from source) - verify with cable data.",
+  "relationships": []
+ },
+ {
+  "system_code": "aircraft_ground_power",
+  "rule_code": "SPT-GP-05",
+  "rule_name": "400 Hz output protection and aircraft interlock",
+  "confidence": "code",
+  "standard_reference": "UFGS 26 35 43 2.1.4.4, 2.1.5.1, 2.1.5.2",
+  "jurisdiction_overlay": "not applicable (US DoD guide specification)",
+  "condition_text": "Every 400 Hz aircraft servicing outlet.",
+  "value_limit": "Remove 400 Hz from output cable within 100 ms on stop command, loss of 28 VDC interlock signal, or fault. Output overvoltage: trip at >= 30 % instantaneous, or 10-30 % lasting > 0.25 s. Undervoltage: do not close until output >= 95 % rated; trip if < 90 % for > 5 s (adjustable delay 4-10 s). Frequency: trip on change > +/-5 % of 400 Hz. Internal bus discharge to < 30 VAC within 5 s after off / panel opened. Interlock (Split F per MIL-DTL-32180 for new installations) must prevent closing without the 28 VDC signal; interlock draw <= 20 mA.",
+  "calculation": null,
+  "exceptions": [
+   "Bypass switch for testing allowed, inside converter / HMI only."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "UFGS 26 35 43 (WBDG)",
+  "source_url": "https://www.wbdg.org/FFC/DOD/UFGS/UFGS%2026%2035%2043.pdf",
+  "verification_note": "GACA / airport operator requirements not checked.",
+  "relationships": []
+ },
+ {
+  "system_code": "aircraft_ground_power",
+  "rule_code": "SPT-GP-06",
+  "rule_name": "Declared compliance standards for GPU / 400 Hz converters",
+  "confidence": "spec",
+  "standard_reference": "Dynapower 400 Hz Static Frequency Converter datasheet (08-2025): compliance list",
+  "jurisdiction_overlay": "not verified",
+  "condition_text": "Procurement/submittal review of 400 Hz converters.",
+  "value_limit": "Submittal shall state compliance with at least: MIL-STD-704F, SAE ARP5015, BS 2G 219 (plus UFGS 26 35 43, NFPA 70, DFS-400 as listed by the manufacturer). Example manufacturer data: voltage distortion < 3 % linear load, harmonic content 1.5 % max, voltage balance +/-1 % balanced / +/-2 % 25 % unbalanced, overload 110 % 60 min.",
+  "calculation": null,
+  "exceptions": [
+   "ISO 6858 and AS5132 also commonly cited (not confirmed in sources read)."
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Dynapower (Sensata) 400Hz Static Frequency Converter datasheet",
+  "source_url": "https://dynapower.com/wp-content/uploads/2022/01/FrequencyConverter_Datasheet_Aug25_RGB.pdf",
+  "verification_note": "ISO 6858, SAE ARP5015 and BS 2G 219 text not opened - their numeric limits are a gap.",
+  "relationships": []
+ },
+ {
+  "system_code": "mcc_panels",
+  "rule_code": "SPT-MC-01",
+  "rule_name": "Design verification of MCC/LV assembly to IEC 61439 clause 10",
+  "confidence": "code",
+  "standard_reference": "IEC 61439-1 clause 10 (10.2 strength of materials, 10.3 degree of protection, 10.4 clearances/creepage, 10.5 protection against electric shock, 10.9 dielectric, 10.10 temperature rise, 10.11 short-circuit withstand, 10.13 mechanical operation) and IEC 61439-2",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Every MCC / LV switchboard with motor starters offered as an IEC 61439 assembly.",
+  "value_limit": "Original manufacturer must hold design verification (by test on a representative sample, or by comparison/assessment where the standard allows) for all applicable characteristics; an assembly built by another manufacturer needs no repeat only if all original-manufacturer instructions are met in full - own arrangements outside the verified design make the assembler the original manufacturer for those arrangements.",
+  "calculation": null,
+  "exceptions": [
+   "IEC 60439 type tests are accepted where results fulfil IEC 61439 requirements.",
+   "IEC 61641 internal-arc test is by agreement and not part of standard design verification."
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "ABB \"MNS & MNS iS Low Voltage Switchgear - Safety Aspects\" (2012-09-24)",
+  "source_url": "https://library.e.abb.com/public/cf03e09d575831fcc1257c9b00298904/1TGC900009B0202_MNS_MNSiS%20Safety%20Aspects%202012-09-24.pdf",
+  "verification_note": "Clause list read in ABB document referencing IEC 61439-1:2011; edition 2020 (Ed.3) clause numbering may differ. 10.6-10.8 and 10.12 not listed in source.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-LV-04",
+    "kind": "refines",
+    "note": "SPT-LV-04 limits the calculation route for 10.10 temperature-rise verification (<=630 A single compartment / <=1600 A)."
+   },
+   {
+    "to_rule_code": "SPT-LV-02",
+    "kind": "agrees",
+    "note": "Temperature-rise limits checked under 10.10."
+   }
+  ]
+ },
+ {
+  "system_code": "mcc_panels",
+  "rule_code": "SPT-MC-02",
+  "rule_name": "Routine verification of every MCC section (IEC 61439 clause 11)",
+  "confidence": "code",
+  "standard_reference": "IEC 61439-1 11.1 to 11.10",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Every manufactured assembly / shipping section before delivery.",
+  "value_limit": "Routine verification on every assembly: construction 11.2 degree of protection of enclosures, 11.3 clearances and creepage, 11.4 protection against electric shock and integrity of protective circuit, 11.5 built-in components, 11.6 internal circuits and connections, 11.7 terminals for external conductors, 11.8 mechanical operation; performance 11.9 dielectric properties, 11.10 wiring, operational performance and function.",
+  "calculation": null,
+  "exceptions": [
+   "Additional routine verification after erection may be agreed."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "ABB MNS Safety Aspects (2012)",
+  "source_url": "https://library.e.abb.com/public/cf03e09d575831fcc1257c9b00298904/1TGC900009B0202_MNS_MNSiS%20Safety%20Aspects%202012-09-24.pdf",
+  "verification_note": "Edition caveat as SPT-MC-01. Test voltages for 11.9 not read.",
+  "relationships": []
+ },
+ {
+  "system_code": "mcc_panels",
+  "rule_code": "SPT-MC-03",
+  "rule_name": "MCC short-circuit rating must be >= prospective fault current",
+  "confidence": "code",
+  "standard_reference": "IEC 61439-1/-2 rated short-time withstand current (Icw), rated peak withstand current (Ipk), rated conditional short-circuit current (Icc); compatibility check (ABB TAP 11 Fig. 8.1)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Selecting an MCC/switchboard for a point of the installation with prospective short-circuit current Icp.",
+  "value_limit": "Assembly suitable if Icp < Icw of the assembly (with Ipk not exceeded) OR Icp < Icc with the specified upstream protective device; or if the supply-side breaker limits I2t and peak below the assembly I2t and Ipk. Icc shall be equal to or higher than the prospective r.m.s. short-circuit current for the duration limited by the protective device.",
+  "calculation": "Icp at MCC incomer from fault study (SPT-MV-08 transformer data); compare with declared Icw (for stated duration, e.g. 1 s) / Icc / Ipk.",
+  "exceptions": [],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "ABB Technical Application Papers No.11 \"Guidelines to the construction of a low-voltage assembly complying with IEC 61439-1 and -2\"",
+  "source_url": "https://library.e.abb.com/public/851c5f31e1c142e89adc271788b45bbb/1SDC007110G0203.pdf",
+  "verification_note": "TAP 11 edition not dated in extracted text; IEC 61439-1:2020 not opened.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-LV-11",
+    "kind": "agrees",
+    "note": "Both require manufacturer-tested data (selectivity tables / declared Icw-Icc) rather than generic ratios."
+   }
+  ]
+ },
+ {
+  "system_code": "mcc_panels",
+  "rule_code": "SPT-MC-04",
+  "rule_name": "Cases where short-circuit withstand verification is not required",
+  "confidence": "code",
+  "standard_reference": "IEC 61439-1 short-circuit verification exemptions (as given in ABB TAP 11)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Determining whether an assembly needs short-circuit withstand design verification.",
+  "value_limit": "Not required for: assemblies with Icw or Icc not exceeding 10 kA r.m.s.; assemblies/circuits protected by current-limiting devices with cut-off current not exceeding 17 kA at the maximum allowable prospective current at the incomer terminals; auxiliary circuits fed by transformers <= 10 kVA (secondary >= 110 V) or <= 1.6 kVA (secondary < 110 V) with short-circuit impedance >= 4 %. All other circuits shall be verified.",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "ABB TAP 11",
+  "source_url": "https://library.e.abb.com/public/851c5f31e1c142e89adc271788b45bbb/1SDC007110G0203.pdf",
+  "verification_note": "Extracted text shows \"1.6 kVA for a rated secondary voltage of not less than 110 V\" - believed to be \"less than 110 V\"; verify in IEC 61439-1.",
+  "relationships": []
+ },
+ {
+  "system_code": "mcc_panels",
+  "rule_code": "SPT-MC-05",
+  "rule_name": "Minimum degree of protection for enclosed MCCs",
+  "confidence": "code",
+  "standard_reference": "IEC 61439-1 enclosed assembly definition and degree of protection (as given in ABB TAP 11 sections 3.1 and 4)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "MCCs installed in areas other than locations restricted to skilled persons.",
+  "value_limit": "Enclosed assembly: protection against direct contact not lower than IPXXB on all sides; assemblies in common environments shall be enclosed. When withdrawable parts are removed for maintenance the same degree of protection as before removal shall be maintained, generally IP2X (e.g. safety shutters on fixed parts). Required external IP (e.g. IP31/IP42/IP54) per environment - project specification.",
+  "calculation": null,
+  "exceptions": [
+   "Open-type assemblies only in places accessible to skilled persons."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "ABB TAP 11",
+  "source_url": "https://library.e.abb.com/public/851c5f31e1c142e89adc271788b45bbb/1SDC007110G0203.pdf",
+  "verification_note": "Project IP for Saudi dust/humidity conditions not sourced.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-LV-01",
+    "kind": "agrees",
+    "note": "Form-of-separation barriers in SPT-LV-01 also give at least IP2X between parts."
+   }
+  ]
+ },
+ {
+  "system_code": "mcc_panels",
+  "rule_code": "SPT-MC-06",
+  "rule_name": "Starter short-circuit coordination Type 1 vs Type 2 must be specified and proven",
+  "confidence": "code",
+  "standard_reference": "IEC 60947-4-1 / UL 60947-4-1 coordination types (definitions as quoted by Siemens)",
+  "jurisdiction_overlay": "not verified (no Saudi instrument opened; SBC 401/SEC adoption of this document not checked)",
+  "condition_text": "Every motor starter (contactor + overload + SCPD) in an MCC.",
+  "value_limit": "Type 1: under short circuit, contactor/starter shall pose no danger to persons or installations; need not be suitable for further service without repair and replacement of parts (damage to contactor and overload relay permissible). Type 2: no danger and shall be suitable for further use; only slight welding of contactor contacts that can be easily separated without noticeable deformation is allowed. Type 2 fulfils Type 1. Coordination is proven only by manufacturer short-circuit tests of the specific SCPD + contactor + overload combination at the declared prospective current.",
+  "calculation": null,
+  "exceptions": [
+   "Choice of Type 2 for an MCC is a project/specification decision (not mandated by IEC)."
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Siemens white paper \"Type 1 and Type 2 coordination\" (UL 60947-4-1, 2018)",
+  "source_url": "https://assets.new.siemens.com/siemens/assets/api/uuid:31efea3f-74a9-4250-984c-8426c8a35642/Whitepaper-Type-1-2-coordination-UL60947-4-1.pdf",
+  "verification_note": "Definitions quoted from UL 60947-4-1 (harmonised with IEC 60947-4-1); IEC text itself not opened.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-MC-03",
+    "kind": "refines",
+    "note": "Starter coordination current must be >= the Icp used in SPT-MC-03."
+   }
+  ]
+ }
+]

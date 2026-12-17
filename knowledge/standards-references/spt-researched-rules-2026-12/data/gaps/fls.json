@@ -1,0 +1,601 @@
+[
+ {
+  "exceptions": [
+   "Group R-3 and Group U: 600 ft (183 m)",
+   "Building sprinklered throughout per 903.3.1.1/903.3.1.2: 600 ft (183 m)",
+   "Provision is 'where required by the fire code official'; AHJ may also remove the requirement (e.g. tanker shuttle areas, per NC OSFM interpretation of the same clause)"
+  ],
+  "relationships": [],
+  "calculation": "Trace the hose-lay route from the nearest access-road hydrant around the building exterior to the farthest point of the building; if it exceeds 122 m (183 m sprinklered / R-3 / U), add private yard hydrants and a private fire main to the BOQ.",
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-01",
+  "rule_name": "When on-site (private yard) hydrants and mains are required",
+  "confidence": "code",
+  "standard_reference": "IFC 2012 §507.5.1 (Where required), with Exceptions 1 and 2",
+  "jurisdiction_overlay": "SBC 801 (2018) is IFC-based and its Chapter 5 covers fire service features including hydrants (ICC SBC 801 Study Companion sample, https://shop.iccsafe.org/media/wysiwyg/material/4407S18SBC-Sample.pdf); the Saudi section text and values were not opened, so they are not verified",
+  "condition_text": "Any portion of a new facility or building is more than the trigger distance from a hydrant on a fire apparatus access road, measured by an approved route around the exterior of the facility or building.",
+  "value_limit": "Trigger distance 400 ft (122 m). It becomes 600 ft (183 m) for Group R-3 and Group U occupancies, and for buildings sprinklered throughout per IFC 903.3.1.1 or 903.3.1.2. Beyond the trigger, on-site fire hydrants and mains shall be provided where required by the fire code official.",
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of 2012 International Fire Code (archive.org gov.law.icc.ifc.2012)",
+  "source_url": "https://archive.org/download/gov.law.icc.ifc.2012/icc.ifc.2012_djvu.txt",
+  "verification_note": "Read in IFC 2012 (superseded by IFC 2015/2018/2021/2024). The SBC 801 equivalent clause was not opened. Civil Defense (HCDC) may set its own hydrant rules; not checked."
+ },
+ {
+  "exceptions": [
+   "Distance may exceed 100 ft (30 m) where approved by the fire code official"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "SPT-WF-08",
+    "kind": "refines",
+    "note": "SPT-WF-08 sets standpipe demand (500 gpm first standpipe, 250 gpm each additional); this rule places the hydrant (max 30 m from the FDC) that the fire service uses to pump that demand into the FDC."
+   }
+  ],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-02",
+  "rule_name": "Hydrant within 100 ft of the fire department connection on standpipe buildings",
+  "confidence": "code",
+  "standard_reference": "IFC 2012 §507.5.1.1 (Hydrant for standpipe systems)",
+  "jurisdiction_overlay": "SBC 801 (2018) is IFC-based and its Chapter 5 covers fire service features including hydrants (ICC SBC 801 Study Companion sample, https://shop.iccsafe.org/media/wysiwyg/material/4407S18SBC-Sample.pdf); the Saudi section text and values were not opened, so they are not verified",
+  "condition_text": "Building equipped with a standpipe system installed per IFC Section 905.",
+  "value_limit": "A fire hydrant within 100 ft (30 m) of the fire department connections.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of 2012 International Fire Code (archive.org gov.law.icc.ifc.2012)",
+  "source_url": "https://archive.org/download/gov.law.icc.ifc.2012/icc.ifc.2012_djvu.txt",
+  "verification_note": "IFC 2012 text; SBC 801 clause and current IFC edition not opened."
+ },
+ {
+  "exceptions": [
+   "Fire chief may accept a deficiency of up to 10 percent where existing hydrants provide all or part of the required service (C105.1 Exception)",
+   "Existing hydrants on adjacent properties count only where access roads extend between properties and easements prevent obstruction (C104.1)"
+  ],
+  "relationships": [],
+  "calculation": "Required hydrant count = max(table minimum, ceil(fire flow gpm / 1,000) for >=7,500 gpm); check both average spacing and max distance from every point of road frontage adjacent to the building. 1 gpm = 3.785 L/min, 1 ft = 0.3048 m.",
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-03",
+  "rule_name": "Number and spacing of hydrants by required fire flow",
+  "confidence": "code",
+  "standard_reference": "IFC 2009 Appendix C, §C103.1, §C105.1 and Table C105.1 (same table appears in IFC 2012 Appendix C; renumbered Table C102.1 in later editions)",
+  "jurisdiction_overlay": "SBC 801 (2018) is IFC-based and its Chapter 5 covers fire service features including hydrants (ICC SBC 801 Study Companion sample, https://shop.iccsafe.org/media/wysiwyg/material/4407S18SBC-Sample.pdf); the Saudi section text and values were not opened, so they are not verified. IFC Appendix C is not mandatory unless specifically adopted; whether SBC 801 adopts its appendix C was not checked.",
+  "condition_text": "Hydrants along fire apparatus access roads and adjacent public streets serving a building, complex or subdivision, once the required fire flow is known.",
+  "value_limit": "Fire flow (gpm) : min. hydrants / avg spacing ft / max distance from any point on street or road frontage to a hydrant ft — <=1,750: 1 / 500 / 250; 2,000-2,250: 2 / 450 / 225; 2,500: 3 / 450 / 225; 3,000: 3 / 400 / 225; 3,500-4,000: 4 / 350 / 210; 4,500-5,000: 5 / 300 / 180; 5,500: 6 / 300 / 180; 6,000: 6 / 250 / 150; 6,500-7,000: 7 / 250 / 150; >=7,500: 8 or more (one per 1,000 gpm or fraction) / 200 / 120. Footnotes: avg spacing reduce by 100 ft and max distance reduce by 50 ft for dead-end streets/roads; median-divided or 4+ lane >30,000 veh/day arterials: avg 500 ft each side alternating (up to 7,000 gpm) and 400 ft for higher flows; mains along streets where hydrants are not needed for structures: hydrants at <=1,000 ft for transportation hazards.",
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of 2009 International Fire Code (archive.org gov.law.icc.ifc.2009), Appendix C",
+  "source_url": "https://archive.org/download/gov.law.icc.ifc.2009/icc.ifc.2009_djvu.txt",
+  "verification_note": "Table read from OCR text of IFC 2009 (the IFC 2012 OCR of the same table was garbled but showed the same numbers). Appendix is optional unless adopted. Not checked against current IFC or SBC 801."
+ },
+ {
+  "exceptions": [
+   "IFC 507.3: fire flow determined by an approved method, so the AHJ may use another method",
+   "Table B105.1 values themselves were not transcribed in this research"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "SPT-WF-05",
+    "kind": "refines",
+    "note": "SPT-WF-05 gives the NFPA 13 sprinkler-system hose allowance (e.g. light 100 gpm/30 min, ordinary 250 gpm/60-90 min); that is a sprinkler-system demand, not the site fire flow. The site hydrant main must meet the larger IFC fire flow (>=1,500 gpm for sprinklered non-dwelling buildings) at 20 psi residual."
+   }
+  ],
+  "calculation": "Take Table B105.1 flow for construction type and fire-flow calculation area; apply sprinkler reduction (<=75 %); floor at 1,500 gpm; verify by flow test that the main delivers it at >=20 psi residual (IFC 507.4 test witnessed or documented to the fire code official).",
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-04",
+  "rule_name": "Fire flow measured at 20 psi residual, and sprinklered-building reduction floor",
+  "confidence": "code",
+  "standard_reference": "IFC 2009 Appendix B §B102.1 (definition of Fire-flow), §B105.2 and Exception; IFC 2012 §507.3",
+  "jurisdiction_overlay": "SBC 801 (2018) is IFC-based and its Chapter 5 covers fire service features including hydrants (ICC SBC 801 Study Companion sample, https://shop.iccsafe.org/media/wysiwyg/material/4407S18SBC-Sample.pdf); the Saudi section text and values were not opened, so they are not verified",
+  "condition_text": "Sizing the water supply / private fire main that feeds yard hydrants for a building other than one- and two-family dwellings.",
+  "value_limit": "Fire flow is the flow available measured at 20 psi (138 kPa) residual pressure. Minimum fire flow and duration per Table B105.1. For buildings with an approved automatic sprinkler system per 903.3.1.1 or 903.3.1.2, a reduction of up to 75 percent is allowed as approved, but the resulting fire flow shall not be less than 1,500 gpm (5678 L/min) for the prescribed duration. One- and two-family dwellings <=3,600 ft2 (344.5 m2): 1,000 gpm (3785 L/min) for 1 hour.",
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copies of 2009 and 2012 International Fire Code (archive.org)",
+  "source_url": "https://archive.org/download/gov.law.icc.ifc.2009/icc.ifc.2009_djvu.txt",
+  "verification_note": "Table B105.1 (flow vs area and construction type) not transcribed. Appendix B optional unless adopted. SBC 801 not opened."
+ },
+ {
+  "exceptions": [
+   "Clear space 'except as otherwise required or approved'",
+   "NFPA 1-2006 18.3.6: protection not required for hydrants within a public right of way"
+  ],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-05",
+  "rule_name": "Hydrant clear space, impact protection and access",
+  "confidence": "code",
+  "standard_reference": "IFC 2012 §507.5.4, §507.5.5, §507.5.6 (refers to §312); NFPA 1-2006 §18.3.4, §18.3.6",
+  "jurisdiction_overlay": "SBC 801 (2018) is IFC-based and its Chapter 5 covers fire service features including hydrants (ICC SBC 801 Study Companion sample, https://shop.iccsafe.org/media/wysiwyg/material/4407S18SBC-Sample.pdf); the Saudi section text and values were not opened, so they are not verified. The ICC SBC 801 2018 Study Companion sample lists 'required clear space around a fire hydrant' as a Chapter 5 study question, so the topic exists in SBC 801; value not read.",
+  "condition_text": "Every fire hydrant (public or private yard hydrant).",
+  "value_limit": "A 3-foot (914 mm) clear space maintained around the circumference of fire hydrants; unobstructed access maintained at all times; where subject to vehicle impact, guard posts or other approved means per Section 312.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copies of 2012 International Fire Code and NFPA 1-2006 (archive.org)",
+  "source_url": "https://archive.org/download/gov.law.icc.ifc.2012/icc.ifc.2012_djvu.txt",
+  "verification_note": "IFC 312 guard-post dimensions not transcribed. SBC 801 value not read."
+ },
+ {
+  "exceptions": [
+   "Closer location as approved by the fire code official under the stated conditions"
+  ],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-06",
+  "rule_name": "Private yard hydrant set-back from the building (collapse zone)",
+  "confidence": "local",
+  "standard_reference": "San Diego Fire-Rescue policy on private fire hydrants, §IV.F (based on 2025 California Fire Code §507, Appendices B and C, and NFPA 24-2025)",
+  "jurisdiction_overlay": "Not a Saudi instrument. One US jurisdiction's policy; NFPA 24 clause itself not opened. Saudi adoption not verified.",
+  "condition_text": "Private fire hydrants on the project site.",
+  "value_limit": "Hydrants located at least 40 feet from any building or portion of a building; may be closer as approved by the fire code official where nearby walls have no openings and the hydrant cannot be rendered inoperable by collapsed walls or debris.",
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "San Diego Fire-Rescue Community Risk Reduction Division, Private Fire Hydrants standard",
+  "source_url": "https://www.sandiego.gov/sites/default/files/hydrants.pdf",
+  "verification_note": "The 40 ft (12.2 m) figure is widely attributed to NFPA 24 §7.2.3 but no NFPA 24 text was available (no Public.Resource.Org copy found on archive.org). Treat as practice until NFPA 24 is read."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-HY-07",
+  "rule_name": "Private hydrant and fire main inspection/test intervals",
+  "confidence": "code",
+  "standard_reference": "IFC 2012 §507.5.3 (refers to NFPA 25); NFPA 1-2006 §18.3.5",
+  "jurisdiction_overlay": "SBC 801 (2018) is IFC-based and its Chapter 5 covers fire service features including hydrants (ICC SBC 801 Study Companion sample, https://shop.iccsafe.org/media/wysiwyg/material/4407S18SBC-Sample.pdf); the Saudi section text and values were not opened, so they are not verified",
+  "condition_text": "Handover O&M schedule for private fire service mains, yard hydrants and strainers.",
+  "value_limit": "Private fire hydrants (all types): inspection annually and after each operation; flow test and maintenance annually. Fire service main piping: inspection of exposed piping annually; flow test every 5 years. Main piping strainers: inspection and maintenance after each use.",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of 2012 International Fire Code (archive.org gov.law.icc.ifc.2012)",
+  "source_url": "https://archive.org/download/gov.law.icc.ifc.2012/icc.ifc.2012_djvu.txt",
+  "verification_note": "NFPA 25 itself not opened for current intervals. SBC 801 not opened."
+ },
+ {
+  "exceptions": [
+   "Underneath surfaces may be protected by horizontal projection or by nozzles cooling the area below the projections where clearance is insufficient (7.4.4.2 / 7.4.4.3.5)"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "SPT-WF-05",
+    "kind": "refines",
+    "note": "SPT-WF-05 hose allowance is for NFPA 13 sprinkler hazards (ordinary 250 gpm, 60-90 min). NFPA 15 transformer protection fixes 250 gpm (946 L/min) for 1 hour on top of the spray demand."
+   }
+  ],
+  "calculation": "Q_nozzles >= 10.2 L/min/m2 x (sum of the 6 faces' projected areas of the prism envelope, bottom by horizontal projection where needed) + 6.1 L/min/m2 x exposed nonabsorbing ground area; supply = Q_nozzles(hydraulic) + 946 L/min for 60 min.",
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-01",
+  "rule_name": "Transformer water spray (deluge) density and hose allowance",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §7.4.4.1, 7.4.4.3.1-7.4.4.3.6, 7.4.4.4-7.4.4.7",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Fixed water spray protection of oil-filled transformers (exposure protection).",
+  "value_limit": "Complete impingement on all exposed exterior surfaces. Net rate not less than 10.2 (L/min)/m2 (0.25 gpm/ft2) of projected area of the rectangular prism envelope of the transformer and appurtenances, and not less than 6.1 (L/min)/m2 (0.15 gpm/ft2) on the expected nonabsorbing ground surface area of exposure. Spaces between components wider than 305 mm (12 in.) protected individually. Water supply for design flow plus 946 L/min (250 gpm) hose streams for at least 1 hour. Piping not routed across top of tank or face of cabinet (unless impingement impossible otherwise and electrical clearance kept). Nozzles shall not envelop energized bushings or lightning arresters by direct impingement unless authorized by manufacturer and owner.",
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 Water Spray Fixed Systems for Fire Protection (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition; current is NFPA 15-2022/2025 with renumbered clauses. Values from OCR text. Utility (SEC) specifications may require more; not checked."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-02",
+  "rule_name": "Belt conveyor water spray protection and interlock",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §7.2.3.1.1-7.2.3.1.4, 7.2.3.2.1-7.2.3.2.2, 7.2.3.3.1-7.2.3.3.2",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Water spray protection of belt conveyors (drive unit, belt, return belt, structure).",
+  "value_limit": "Drive unit (drive rolls, take-up rolls, power units, hydraulic-oil unit): not less than 10.2 (L/min)/m2 (0.25 gpm/ft2) of roll and belt. Belt: automatically wet top belt, contents and bottom return belt; discharge envelops at not less than 10.2 (L/min)/m2 (0.25 gpm/ft2) the top and bottom belt surface, surfaces where combustibles accumulate, structural parts and idler rolls. Interlocks between detection and machinery to shut down the conveyor including upstream feed. Water supply for design flow plus 946 L/min (250 gpm) hose streams for at least 1 hour.",
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition; clause 7.2.3.3.3 (extension onto transfer belts/equipment) only partly read. Current edition not checked."
+ },
+ {
+  "exceptions": [
+   "Other densities/methods permitted for cable trays where verified by tests and acceptable to the AHJ (7.2.2.2)",
+   "Where flammable liquid or molten material spills can expose cables, design as exposure protection (7.4.3.8)"
+  ],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-03",
+  "rule_name": "General water spray design density range and cable tray density",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §7.2.1.3, 7.2.1.4, 7.2.2.1-7.2.2.3",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Water spray for extinguishment of ordinary combustible solids/liquids; and open-nozzle protection of cable trays/cable runs.",
+  "value_limit": "General range 6.1 to 20.4 (L/min)/m2 (0.15 to 0.50 gpm/ft2) of protected surface; the specific density shall be based on test data or knowledge of similar conditions. Cable trays: hydraulically designed to impinge directly on each tray or group at a net 6.1 (L/min)/m2 (0.15 gpm/ft2) on the projected plane containing the tray; detection shall detect smoldering or slow-to-develop flames.",
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition; current edition not checked."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": "Interpolate for BIL values not listed (table note).",
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-04",
+  "rule_name": "Minimum electrical clearance from water spray equipment to live parts",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §6.1.2.1-6.1.2.3, 6.1.3, Table 6.1.2.2",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Deluge/water spray pipework and nozzles near uninsulated energized electrical components (substations, transformers), altitude <=1000 m.",
+  "value_limit": "Nominal kV (BIL kV) : min clearance mm (in.) — to 13.8 (110): 178 (7); 23 (150): 254 (10); 34.5 (200): 330 (13); 46 (250): 432 (17); 69 (350): 635 (25); 115 (550): 1067 (42); 138 (650): 1270 (50); 161 (750): 1473 (58); 230 (900/1050): 1930/2134 (76/84); 345 (1050/1300): 2134/2642 (84/104); 500 (1500/1800): 3150/3658 (124/144); 765 (2050): 4242 (167). Above 1000 m altitude add 1 percent per 100 m. Where BIL is unknown, use the highest clearance listed for the voltage group.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition. Clearances up to 161 kV come from NFPA 70 and above from ANSI C2 per the table note. Saudi utility/SEC clearance rules not checked."
+ },
+ {
+  "exceptions": [
+   "Spacings shown by testing or in the listing for outdoor detectors are permitted (6.5.2.3.2, 6.5.2.3.4)",
+   "Pilot sprinklers spaced per 6.5.2.4 do not need the 50 % reduction"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-02",
+    "kind": "refines",
+    "note": "ELV-B-02 uses the heat detector listed spacing with height derating; for deluge release outdoors or in the open NFPA 15 requires at least a further 50 % reduction of listed spacing."
+   }
+  ],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-05",
+  "rule_name": "Deluge detection and release: heat detector and pilot sprinkler spacing",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §6.5.2.2.1-6.5.2.2.2, 6.5.2.3.1-6.5.2.3.4, 6.5.2.4.3-6.5.2.4.9, 6.5.2.5, 6.5.2.6, 7.7.1",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Automatic detection that releases a water spray/deluge system (fixed temperature, rate-of-rise or pilot sprinklers).",
+  "value_limit": "Detection per NFPA 72; detect up to highest protected equipment level; no part of the hazard beyond the detector perimeter line. Outdoors or in the open: fixed-temperature or rate-of-rise detector spacing reduced by at least 50 percent from listed smooth-ceiling spacing (unless tested/listed otherwise). Pilot sprinklers: indoors max 3.7 m (12 ft) horizontal; outdoors max 2.5 m (8 ft) horizontal, levels max 5.2 m (17 ft) apart; 3 m (10 ft) permitted outdoors where first level <=4.6 m (15 ft), levels <=3.7 m (12 ft) apart and staggered. Open-sided buildings: indoor rules plus a line of outdoor-spaced detectors along open sides. Under open gratings: outdoor rules. Adjacent systems: space each as if the dividing line were a wall.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition. Current edition not checked."
+ },
+ {
+  "exceptions": [
+   "Remote manual device not required where the manual release at the valve meets 6.4.2.4 accessibility (6.4.2.2)",
+   "Systems protecting normally unoccupied areas need no separate manual activation (6.4.2.3)",
+   "Delays permitted where ambient conditions cause false operation (7.7.4.2)"
+  ],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-06",
+  "rule_name": "Deluge valve manual release, alarms and response time",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §5.7.2.1, 5.7.2.3, 5.7.2.5, 6.4.1.2, 6.4.1.3, 6.4.2.1-6.4.2.5, 7.7.4.1-7.7.4.2, 10.4.2.1",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Every automatic water spray/deluge system.",
+  "value_limit": "Listed system actuation (deluge) valve with manual actuation independent of automatic release and detection; manual control pull not more than 178 N (40 lbf) or movement not more than 356 mm (14 in.). At least one remote manual actuation device independent of the one at the valve, accessible during an emergency and identified by a permanent weatherproof metal or rigid plastic sign. Waterflow from the smallest nozzle or any group of open nozzles gives an audible alarm on the premises within 90 seconds; a separate detection system gives its own alarm independent of waterflow. Detection actuates the valve without delay. Acceptance test: heat detection (or pilot line test valve opened) operates the actuation valve within 40 seconds.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition; OCR text. Current edition not checked."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "water_firefighting",
+  "rule_code": "SPT-DL-07",
+  "rule_name": "Hydraulic calculation and minimum nozzle pressure for water spray",
+  "confidence": "code",
+  "standard_reference": "NFPA 15-2001 §8.1.1-8.1.4; §7.6.2.1-7.6.2.2 (combined systems)",
+  "jurisdiction_overlay": "SBC 801 references NFPA 15 for water spray fixed systems (IFC 904 lineage); adopted edition and Saudi amendments not verified",
+  "condition_text": "Design of deluge/water spray piping.",
+  "value_limit": "Hydraulic calculations required to show required pressure and flow at each nozzle. Minimum operating pressure of any nozzle protecting an outdoor hazard 1.4 bar (20 psi); interior-hazard nozzles per their listing. Velocity pressure correction included. Combined sprinkler + spray systems: demand includes simultaneous flow of all sprinklers and spray nozzles; spray component shall not reduce the required sprinkler density.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 15-2001 (archive.org gov.law.nfpa.15.2001)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.15.2001/gov.law.nfpa.15.2001_djvu.txt",
+  "verification_note": "2001 edition; §8.1.5 (when velocity pressure may be ignored) not fully read."
+ },
+ {
+  "exceptions": [
+   "Outdoors, direct sunlight may exceed the max ambient limit; shielding may be required (Protectowire §3)"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-02",
+    "kind": "refines",
+    "note": "ELV-B-02 covers heat detector listed spacing; this adds the NFPA 72 temperature-selection margin (>=11°C above max ambient) that applies to line-type as well as spot-type."
+   }
+  ],
+  "calculation": "Choose the lowest rating whose (a) rating - max ambient >= 11°C and (b) manufacturer max recommended ambient >= the site maximum (include solar gain for outdoor runs).",
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-LH-01",
+  "rule_name": "Linear heat alarm temperature vs maximum ambient",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 §17.6.2.3 (with Table 17.6.2.1); Protectowire DS 7877R-0211 selection chart",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Selecting a fixed-temperature linear heat detector (cable) model for a space, tray, conveyor or equipment.",
+  "value_limit": "NFPA 72: rating at least 20°F (11°C) above the maximum expected ambient ceiling temperature. Protectowire max recommended ambient by alarm rating: 135°F (57°C) -> 100°F (38°C); 155°F (68°C) -> 115°F (46°C); 190°F (88°C) -> 150°F (66°C); 220°F (105°C) -> 175°F (79°C); 280°F (138°C) -> 200°F (93°C); 356°F (180°C) -> 221°F (105°C) EPC / 250°F (121°C) EPR & XCR.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010 (archive.org); The Protectowire Co. 'Installing Protectowire Linear Heat Detector' DS 7877R-0211",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "NFPA 72-2010 edition. Protectowire chart is one manufacturer (2011 issue, on distributor site https://fire-protection.com.au/wp-content/uploads/2021/11/ds-7877_Installing-Protectowire.pdf); other brands differ. Saudi summer ambient for outdoor/roof runs not sourced."
+ },
+ {
+  "exceptions": [
+   "Reduced spacing may be required for ceiling height, construction, obstructions, air movement or AHJ (Protectowire §4; NFPA 72 17.6.3.5 height derating not transcribed here)"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-02",
+    "kind": "agrees",
+    "note": "Same principle as ELV-B-02 (use listed spacing, reduce for height/geometry); this rule adds the line-type mounting limit of 510 mm below ceiling."
+   }
+  ],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-LH-02",
+  "rule_name": "Linear heat open-area spacing and mounting position",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 §17.6.3.1.1, §17.6.3.1.3.2, §17.6.3.2.1; Protectowire DS 7877R-0211 §4 and listing table",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Linear heat detector used for area (ceiling) protection.",
+  "value_limit": "Distance between runs not to exceed listed spacing, with a run within one-half the listed spacing of walls, or all ceiling points within 0.7 x listed spacing. Line-type heat detectors on the ceiling or on sidewalls not more than 20 in. (510 mm) from the ceiling. Solid joists: spacing at right angles to joists max 50 % of listed. Example listings (Protectowire): UL/cUL 50 ft (15.2 m); FM 30 ft (9.1 m) for 135/155/190°F, 25 ft (7.6 m) for 220/280°F; 220°F UL N/A.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010 (archive.org); Protectowire DS 7877R-0211",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "NFPA 72-2010. Listed spacing is product-specific; use the listing of the cable actually supplied. EN 54-28 / UL 521 / FM 3210 test documents not opened."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": "Detector length = tray length x multiplier; number of clips = tray length (ft) / 3 + 1 (approx. 1.1 clips per metre of tray + 1).",
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-LH-03",
+  "rule_name": "Linear heat in cable trays: sine-wave layout and quantity take-off",
+  "confidence": "spec",
+  "standard_reference": "Protectowire DS 7877R-0211 §4 'Cable Trays', Figure 1 and estimating chart",
+  "jurisdiction_overlay": null,
+  "condition_text": "Linear heat cable protecting horizontal cable trays.",
+  "value_limit": "Run in a sine-wave pattern on top of all power and control cables in the tray (new cables pulled in later go below the detector); Figure 1 shows a 6 ft (1.8 m) pitch with clips. Cable length multiplier by tray width: 4 ft (1.2 m) 1.75; 3 ft (0.9 m) 1.50; 2 ft (0.6 m) 1.25; 1 ft 6 in (0.5 m) 1.15.",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "The Protectowire Co., 'Installing Protectowire Linear Heat Detector' DS 7877R-0211",
+  "source_url": "https://fire-protection.com.au/wp-content/uploads/2021/11/ds-7877_Installing-Protectowire.pdf",
+  "verification_note": "One manufacturer's guide (2011 issue) hosted on an Australian distributor site; other brands publish their own patterns. NFPA 15 7.2.2.3 requires cable-tray detection to detect smoldering/slow fires, which linear heat may not; not resolved."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-LH-04",
+  "rule_name": "Linear heat on belt conveyors",
+  "confidence": "spec",
+  "standard_reference": "Protectowire DS 7877R-0211 §4 'Conveyors' (a) overhead, (b) idler arm, belt-side; Figures 2-4",
+  "jurisdiction_overlay": null,
+  "condition_text": "Linear heat cable protecting belt conveyors.",
+  "value_limit": "Overhead: fasten to a covering not more than 7.5 ft (2.3 m) above the belt where possible; messenger wire tensioned by turnbuckles at max 250 ft (75.7 m), intermediate fasteners every 15-20 ft (4.5-6.0 m). Idler arm: run on both sides between idler and roller, fastened at each idler. Belt side: beneath a 3x3x1/8 in angle iron 3-4 in (7.6-10.2 cm) above the belt over the outboard roller bearings; without messenger, clip to the angle every 5-10 ft (1.5-3.0 m).",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "The Protectowire Co., 'Installing Protectowire Linear Heat Detector' DS 7877R-0211",
+  "source_url": "https://fire-protection.com.au/wp-content/uploads/2021/11/ds-7877_Installing-Protectowire.pdf",
+  "verification_note": "Manufacturer practice, one brand. Pair with SPT-DL-02 interlock requirement where the cable releases a spray system."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-LH-05",
+  "rule_name": "Linear heat circuit topology and maximum zone length",
+  "confidence": "spec",
+  "standard_reference": "Protectowire DS 7877R-0211 circuit wiring section and §6 (fitting and fastening)",
+  "jurisdiction_overlay": null,
+  "condition_text": "Wiring of linear heat detection circuits.",
+  "value_limit": "Run circuits as series loops, no T or Y branches. Class A (4-wire) leaves and returns to the panel; Class B may end in a remote end-of-line resistor or at the panel. Maximum circuit length limited by the control panel, usually 3,500 to 5,000 ft (1,067 to 1,524 m) depending on model. Only detector cable in parts intended to detect; copper wire only for lead-in/crossing sections, spliced in enclosures. Bends formed by fingers, rounded, no 90° bends.",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "The Protectowire Co., 'Installing Protectowire Linear Heat Detector' DS 7877R-0211",
+  "source_url": "https://fire-protection.com.au/wp-content/uploads/2021/11/ds-7877_Installing-Protectowire.pdf",
+  "verification_note": "Maximum length is panel/brand specific; the fire alarm zone-size limits of the governing code (e.g. BS 5839-1 zone area) were not checked for linear heat."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-LH-06",
+  "rule_name": "Linear heat acceptance and periodic test: loop resistance record",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 Record of Completion item (11) 'Loop resistance for all fixed-temperature, line-type heat detectors'; Table 14.4.2.2 item (d)(2) Fixed-temperature, nonrestorable line type",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Commissioning and periodic testing of fixed-temperature nonrestorable linear heat cable.",
+  "value_limit": "Heat test shall not be performed. Functionality tested mechanically and electrically. Loop resistance measured and recorded; changes from the acceptance test investigated. Loop resistance recorded on the record of completion.",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010 (archive.org gov.law.nfpa.72.2010)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "Table read from OCR; the alignment of the test-method text to row (d)(2) was inferred from row order. Confirm against the PDF table."
+ },
+ {
+  "exceptions": [
+   "Primary (return-air/grille) sampling and performance-based designs follow the manufacturer/COP method (Xtralis guide to FIA COP: about one hole per 0.4 m2 of AHU grille, ideally 0.2 m2)"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-05",
+    "kind": "refines",
+    "note": "ELV-B-05 leaves sizing to manufacturer software; NFPA 72 fixes that hole positions follow spot-detector spacing."
+   },
+   {
+    "to_rule_code": "ELV-B-01",
+    "kind": "agrees",
+    "note": "Hole grid uses the same smoke spacing as ELV-B-01."
+   }
+  ],
+  "calculation": "Lay out sampling holes on the spot-smoke grid (ELV-B-01 / listed spacing, geometry per ELV-B-04); then count holes per pipe for the manufacturer calculation.",
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-01",
+  "rule_name": "Each ASD sampling hole spaced as a spot smoke detector",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 §17.7.3.6.1",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Air sampling-type smoke detection designed to NFPA 72 (secondary/area sampling).",
+  "value_limit": "Each sampling port shall be treated as a spot-type detector for location and spacing.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010 (archive.org gov.law.nfpa.72.2010)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "NFPA 72-2010. BS 6266:2011 high-airflow hole spacing (base 25 m2 per hole, adjusted) was only seen as described in the Xtralis guide, not read."
+ },
+ {
+  "exceptions": [],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-05",
+    "kind": "resolves",
+    "note": "ELV-B-05 requires asd.max_transport_time_s but gives no number; NFPA 72-2010 sets 120 s from the farthest port."
+   }
+  ],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-02",
+  "rule_name": "Maximum ASD transport time (NFPA)",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 §17.7.3.6.2",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Any air sampling-type smoke detection designed to NFPA 72.",
+  "value_limit": "Maximum air sample transport time from the farthest sampling port to the detector shall not exceed 120 seconds.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010 (archive.org gov.law.nfpa.72.2010)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "NFPA 72-2010; value unchanged in later editions not verified."
+ },
+ {
+  "exceptions": [
+   "Product approvals may set lower limits per model (check detector EN 54-20 certificate)"
+  ],
+  "relationships": [
+   {
+    "to_rule_code": "SPT-AS-02",
+    "kind": "refines",
+    "note": "Class C 120 s agrees with NFPA 72's 120 s; Class A (60 s) and Class B (90 s) are stricter."
+   },
+   {
+    "to_rule_code": "ELV-B-05",
+    "kind": "refines",
+    "note": "Gives the class-dependent value for asd.max_transport_time_s."
+   }
+  ],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-03",
+  "rule_name": "ASD transport time by EN 54-20 / ISO 7240-20 sensitivity class",
+  "confidence": "local",
+  "standard_reference": "Standards New Zealand Fire Formal Interpretation FI-121 (09/08/2016) on NZS 4512:2010 cl. 216.2 and 603.12, citing AS 7240.20-2012 = ISO 7240-20:2010; Xtralis 'Guide to the FIA Code of Practice' (COP issue 3, Feb 2012) §9.3.3",
+  "jurisdiction_overlay": "Not a Saudi instrument (NZ interpretation; UK FIA COP). EN 54-20 itself not opened.",
+  "condition_text": "ASD designed to EN 54-20 / ISO 7240-20 classes.",
+  "value_limit": "Max transport time: Class A (very high sensitivity) 60 s; Class B (enhanced) 90 s; Class C (normal) 120 s (NZ FI-121, for ISO 7240-20 detectors). FIA COP via Xtralis guide: maximum allowed 120 s, ideally below 60 s; software applies a class-specific limit (e.g. <90 s to operate as Class B).",
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "Standards NZ FI-121; Xtralis 'A Guide to the FIA Code of Practice' for ASD",
+  "source_url": "https://standards.govt.nz/assets/documents/about/fire-formal-interpretations-v2/alarms-and-detection-group/FI-121-Aspirating-Smoke-Detectors-to-AS-7240-part-20.pdf",
+  "verification_note": "EN 54-20 and the FIA COP text were not opened (FIA PDF access denied). The class-based limits come from an NZ interpretation of AS/ISO 7240-20."
+ },
+ {
+  "exceptions": [],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-05",
+    "kind": "refines",
+    "note": "Confirms ELV-B-05's required asd.pipe_calculation_file with the NFPA 72 clause that requires it."
+   }
+  ],
+  "calculation": "Submit manufacturer software output (transport time per hole, balance, relative sensitivity) with the shop drawings.",
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-04",
+  "rule_name": "ASD pipe network calculation, airflow supervision and balance",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 §17.7.3.6.3, 17.7.3.6.4, 17.7.3.6.5, 17.7.3.6.7, A.17.7.3.6.3; Xtralis Guide to FIA COP §9.3.4; Honeywell FAAST FLEX Aspire pipe network design instructions",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Every ASD sampling pipe network.",
+  "value_limit": "Pipe networks designed on sound fluid-dynamic principles with calculations showing flow characteristics of the network and each sample port; trouble signal if airflow is outside the manufacturer's specified range; piping and fittings airtight and permanently fixed. Balance (lowest/highest hole flow) ideally close to 100 %, minimum 70 % (Xtralis guide; Honeywell guide 'ideal minimum is 70%'). Annex: multi-pipe faster than single pipe of the same total length; more holes increase transport time; keep branch lengths nearly equal.",
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010; Xtralis guide to FIA COP; Honeywell FAAST FLEX Aspire design instructions",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "70 % balance is manufacturer practice, not code. Max pipe length and hole count are product-specific and not recorded."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": "Labels per pipe run ~= ceil(run length m / 6.1) + bends/branches + 2 x penetrations.",
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-05",
+  "rule_name": "ASD sampling pipe identification labels",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 §17.7.3.6.8",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Installed ASD sampling pipework.",
+  "value_limit": "Conspicuously identified 'SMOKE DETECTOR SAMPLING TUBE — DO NOT DISTURB' at changes in direction or branches, at each side of penetrations of walls, floors or other barriers, and at intervals visible within the space but no greater than 20 ft (6.1 m).",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010 (archive.org gov.law.nfpa.72.2010)",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "NFPA 72-2010."
+ },
+ {
+  "exceptions": [],
+  "relationships": [],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-06",
+  "rule_name": "ASD commissioning: end-hole transport time and flow checks",
+  "confidence": "code",
+  "standard_reference": "NFPA 72-2010 Table 14.4.2.2 (air sampling smoke detector test method); Xtralis Guide to FIA COP §14.2.3.1-14.2.3.2",
+  "jurisdiction_overlay": "SBC 801 (Saudi Fire Code) references NFPA 72; adopted edition and Saudi amendments not verified",
+  "condition_text": "Acceptance and periodic testing of ASD.",
+  "value_limit": "NFPA: verify detector alarm response through the end sampling port on each pipe run per the manufacturer's method; verify airflow through all other ports. FIA COP practice: smoke into the furthest hole of each pipe/branch, time to detector reaction with alarm delays set to zero; must not exceed the specified time or 120 s (ideally <60 s); record results; test high-airflow (broken pipe) and low-airflow (blocked) faults and record flow readings.",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 72-2010; Xtralis 'A Guide to the FIA Code of Practice'",
+  "source_url": "https://archive.org/download/gov.law.nfpa.72.2010/gov.law.nfpa.72.2010_djvu.txt",
+  "verification_note": "Row placement in NFPA 72 Table 14.4.2.2 read from OCR; test frequency not transcribed."
+ },
+ {
+  "exceptions": [],
+  "relationships": [
+   {
+    "to_rule_code": "ELV-B-05",
+    "kind": "refines",
+    "note": "ELV-B-05 lists use cases (high airflow, tall ceiling, hidden space, very early warning); this maps them to EN 54-20 classes A/B/C."
+   }
+  ],
+  "calculation": null,
+  "system_code": "fire_alarm",
+  "rule_code": "SPT-AS-07",
+  "rule_name": "Select EN 54-20 class for the application",
+  "confidence": "spec",
+  "standard_reference": "Xtralis 'EN 54-20 the new European product standard for ASD' (Doc 13609_03, June 2021) Table 1; Xtralis Guide to FIA COP §4.1, §10.1.2",
+  "jurisdiction_overlay": null,
+  "condition_text": "Specifying ASD to EN 54-20.",
+  "value_limit": "Class A very high sensitivity (earliest warning; business-critical, high-airflow, e.g. computer rooms); Class B enhanced (early detection in challenging environments/critical equipment, large open spaces); Class C normal (general detection, equivalent to EN 54-7 point detectors, inaccessible spaces). Where one ASD covers several rooms, search guidance: Class C inspection within 1 min, Class B within 2 min, Class A within 5 min, travel distance under 60 m (reflects BS 5839-1:2008 for non-addressable detectors). Specify class and area coverage (number of holes) since the class alone does not define capability.",
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Xtralis EN 54-20 product note 13609_03; Xtralis guide to FIA COP",
+  "source_url": "https://xtralis.com/file/539",
+  "verification_note": "Manufacturer documents; EN 54-20 and BS 5839-1 not opened."
+ }
+]

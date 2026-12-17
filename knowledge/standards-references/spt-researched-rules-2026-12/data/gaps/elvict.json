@@ -1,0 +1,711 @@
+[
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-01",
+  "rule_name": "Turnstiles must not obstruct a required means of egress",
+  "confidence": "code",
+  "standard_reference": "NFPA 101-2012 7.2.1.11.1 and 7.2.1.11.1.1; 12.2.2.2.9, 12.2.2.2.10 and 13.2.2.2.9, 13.2.2.2.10 (assembly occupancies)",
+  "jurisdiction_overlay": "SBC 201 (Saudi Building Code, IBC-based) and SBC 801 (Saudi Fire Code) reference these provisions; adopted edition and Saudi text not verified",
+  "condition_text": "Any turnstile, speed gate or similar device that restricts travel to one direction or collects fares/admission, placed in or across a path that forms part of a required means of egress.",
+  "value_limit": "Shall not be placed so as to obstruct any required means of egress, unless (a) approved turnstiles not exceeding 39 in. (990 mm) high that turn freely in the direction of egress travel, where the occupancy chapter permits revolving doors, or (b) turnstiles credited under 7.2.1.11.1.2. In new and existing assembly occupancies the 7.2.1.11.1.1 allowance does not apply and no turnstile or device restricting movement may interfere with required means of egress.",
+  "calculation": null,
+  "exceptions": [
+   "Turnstiles credited for egress under 7.2.1.11.1.2 (see SPT-TS-02)",
+   "Occupancy chapters 11-43 may restrict further; assembly occupancies (Ch. 12/13) prohibit the allowance"
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 101 Life Safety Code 2012 Edition (incorporated by reference), archive.org item gov.law.nfpa.101.bis.2012",
+  "source_url": "https://archive.org/details/gov.law.nfpa.101.bis.2012",
+  "verification_note": "Read in NFPA 101-2012 (OCR text of the archive.org scan). Clause numbering is 7.2.1.11 in 2012; later editions may renumber. Saudi adoption via SBC 201/801 and their own turnstile clauses not opened. Speed gates with glass panels taller than 39 in. fall under SPT-TS-03.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-AC-01",
+    "kind": "refines",
+    "note": "AC-01 states free egress generally (NFPA 101 7.2.1.5). TS-01 adds the turnstile-specific limit: no obstruction of required egress except free-turning units at or below 39 in./990 mm where revolving doors are allowed, and never in assembly occupancies."
+   }
+  ]
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-02",
+  "rule_name": "Egress capacity credit for turnstiles (50 persons each, max 50 % of egress)",
+  "confidence": "code",
+  "standard_reference": "NFPA 101-2012 7.2.1.11.1.2 (1)-(3)",
+  "jurisdiction_overlay": "SBC 201 (Saudi Building Code, IBC-based) and SBC 801 (Saudi Fire Code) reference these provisions; adopted edition and Saudi text not verified",
+  "condition_text": "Where the AHJ approves and the occupancy chapter permits turnstiles to be counted as part of the egress capacity.",
+  "value_limit": "Each turnstile credited with 50 persons, only if ALL: (1) freewheels in the egress direction when primary power is lost, and freewheels in the egress direction on manual release by an employee assigned in the area; (2) not given credit for more than 50 % of the required egress width; (3) not more than 39 in. (990 mm) high with clear width not less than 16-1/2 in. (420 mm).",
+  "calculation": "Credited capacity = 50 x (number of qualifying turnstiles), capped so turnstiles supply no more than 50 % of the required egress width/capacity; the balance must come from doors or other egress components.",
+  "exceptions": [
+   "Not available where the occupancy chapter does not permit turnstiles, or without AHJ approval"
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 101 Life Safety Code 2012 Edition (incorporated by reference), archive.org item gov.law.nfpa.101.bis.2012",
+  "source_url": "https://archive.org/details/gov.law.nfpa.101.bis.2012",
+  "verification_note": "2012 edition text; OCR showed '164%' which is the scan of 16-1/2 in. (420 mm), confirmed by the metric value. Not checked against the edition adopted under SBC 801/201.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-AC-03",
+    "kind": "refines",
+    "note": "AC-03 requires release on fire alarm and power loss for locked doors. For a credited turnstile NFPA 101 requires freewheeling on loss of primary power and on staff manual release; it does not itself mention fire alarm release (see SPT-TS-04 for the IBC fire alarm trigger)."
+   }
+  ]
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-03",
+  "rule_name": "High turnstiles (>39 in./990 mm) treated as revolving doors; clear widths",
+  "confidence": "code",
+  "standard_reference": "NFPA 101-2012 7.2.1.11.2, 7.2.1.11.3 and 7.2.1.10.1",
+  "jurisdiction_overlay": "SBC 201 (Saudi Building Code, IBC-based) and SBC 801 (Saudi Fire Code) reference these provisions; adopted edition and Saudi text not verified",
+  "condition_text": "Full-height turnstiles and speed gates whose barrier or panels exceed 39 in. (990 mm), and any turnstile located in, or furnishing access to, a required exit.",
+  "value_limit": "Turnstiles exceeding 39 in. (990 mm) high shall meet the revolving door assembly requirements of 7.2.1.10 (wings collapsible to book-fold giving aggregate 36 in. (915 mm) parallel egress paths; not within 10 ft (3050 mm) of foot/top of stairs or escalators; conforming side-hinged swinging door in the same wall within 10 ft (3050 mm) unless an exception applies). Turnstiles in or furnishing access to required exits: clear width not less than 16-1/2 in. (420 mm) at and below 39 in. (990 mm) and at least 22 in. (560 mm) above 39 in.",
+  "calculation": null,
+  "exceptions": [
+   "7.2.1.10.1(6)(a): street-floor elevator lobby without adjacent swinging door under stated conditions",
+   "Existing revolving doors approved by the AHJ (book-fold not required)"
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Public.Resource.Org copy of NFPA 101 Life Safety Code 2012 Edition (incorporated by reference), archive.org item gov.law.nfpa.101.bis.2012",
+  "source_url": "https://archive.org/details/gov.law.nfpa.101.bis.2012",
+  "verification_note": "Whether a glass-panel speed gate counts as a 'turnstile exceeding 39 in.' is an AHJ interpretation; most speed gate panels are taller than 990 mm. 2012 edition; Saudi adoption not verified.",
+  "relationships": []
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-04",
+  "rule_name": "IBC security access turnstiles: sprinklers, 22 in. lane, auto-open on power loss and fire alarm, 30 s manual release",
+  "confidence": "code",
+  "standard_reference": "IBC 2018 and later, Chapter 10 turnstile provisions (security access turnstiles), as summarised by iDigHardware; clause number not read (reported as 1010.1.11 / 1010.3 depending on edition)",
+  "jurisdiction_overlay": "SBC 201 is IBC-based; whether the adopted SBC 201 edition contains the security access turnstile provisions was not verified",
+  "condition_text": "Security access turnstiles (speed gates/optical turnstiles) taller than a conventional turnstile that are counted as part of the means of egress under the IBC.",
+  "value_limit": "Building protected throughout by an approved, supervised automatic sprinkler system; minimum clear width 22 in. per turnstile line; egress capacity 50 occupants where clear passage width is less than 32 in. (32 in. or more calculated like a door/gate); physical barrier automatically opens on loss of power, on activation of the fire alarm, detection or sprinkler system (and remains open until manually reset), and on actuation of a clearly identified manual release on the egress side that keeps barriers open at least 30 seconds, with an employee assigned to the area while the building is occupied.",
+  "calculation": null,
+  "exceptions": [
+   "Pre-2018 IBC editions do not contain these provisions (code modification needed)"
+  ],
+  "severity": "critical_review",
+  "source_kind": "secondary",
+  "source_title": "iDigHardware (Lori Greene, Allegion), 'Decoded: Turnstiles in a Means of Egress', June 2022",
+  "source_url": "https://idighardware.com/2022/06/decoded-turnstiles-in-a-means-of-egress/",
+  "verification_note": "Values are a secondary summary of IBC text; the ICC code page returned HTTP 403 and was not read. Confirm clause number, exact wording and that a manual fire alarm box is or is not required to open the barrier, against the adopted SBC 201 edition.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-AC-03",
+    "kind": "refines",
+    "note": "AC-03: release on fire alarm and power loss. TS-04 adds turnstile-specific conditions: sprinklered building, 22 in. lane, stay-open until manual reset after fire alarm, and a manual release holding barriers open >= 30 s."
+   },
+   {
+    "to_rule_code": "SPT-TS-02",
+    "kind": "conflicts",
+    "note": "NFPA 101-2012 credits only turnstiles <= 39 in. high with >= 16-1/2 in. clear width (50 persons each, <= 50 % of egress). The IBC summary credits taller security access turnstiles with >= 22 in. lanes (50 persons below 32 in.). Use the code the AHJ adopts."
+   }
+  ]
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-05",
+  "rule_name": "Turnstiles are not part of an accessible route; provide an accessible gate/door",
+  "confidence": "code",
+  "standard_reference": "2010 ADA Standards for Accessible Design 404.2.1, 404.3.7 and 404.2.3",
+  "jurisdiction_overlay": "Saudi accessibility requirements (SBC 201 accessibility chapter / ICC A117.1 basis) not verified",
+  "condition_text": "Every turnstile or speed gate line on a route that must be accessible (entrances, lobbies, security lines).",
+  "value_limit": "Revolving doors, revolving gates and turnstiles shall not be part of an accessible route (404.2.1 manual; 404.3.7 automatic). The accessible door/gate shall provide clear width 32 in. (815 mm) minimum; openings more than 24 in. (610 mm) deep shall provide 36 in. (915 mm) minimum; no projections below 34 in. (865 mm), and max 4 in. (100 mm) between 34 in. and 80 in.",
+  "calculation": null,
+  "exceptions": [
+   "404.2.3 exceptions: 5/8 in. latch-side stop in alterations; closers/stops at 78 in. min"
+  ],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "U.S. Access Board, 2010 ADA Standards for Accessible Design (online guide)",
+  "source_url": "https://www.access-board.gov/ada/",
+  "verification_note": "US federal standard used as the reference; Saudi adoption not verified. Applying the 36 in. deep-opening value to a wide-lane speed gate is an interpretation (speed gate lane depth usually exceeds 24 in.). Wide lanes of 900-1000 mm are offered by manufacturers (e.g. PERCo ST-01 ATG-425/475 panels).",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-AC-06",
+    "kind": "agrees",
+    "note": "AC-06 covers reader reach range (ADA/ICC A117.1). TS-05 adds that the turnstile itself cannot be the accessible route; the accessible lane needs >= 32 in./815 mm (36 in./915 mm if > 24 in. deep)."
+   }
+  ]
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-06",
+  "rule_name": "Speed gate fire alarm input and power-failure behaviour (manufacturer)",
+  "confidence": "spec",
+  "standard_reference": "PERCo ST-01 speed gate Operation manual, sections 5.3.2 Fire Alarm device and 9.4.2 Fire Alarm mode",
+  "jurisdiction_overlay": null,
+  "condition_text": "Speed gates with motorised swing panels interfaced to the fire alarm system.",
+  "value_limit": "Fire Alarm input is fail-safe: the control signal is removal of the low-level signal (normally-closed to GND; a jumper is fitted when unused). Signal held at least 2 s switches to Fire Alarm mode: panels open in the direction set by FA_Dir, green indicators flash both ways, all other commands ignored. After the signal is removed panels stay open a further 3 s, then close. On power supply failure or disconnection the panels can be opened manually (not locked). Manufacturer warns that separate emergency exits complying with safety requirements must be provided.",
+  "calculation": null,
+  "exceptions": [
+   "Other manufacturers differ: some wing-type speed gates hold position on power loss unless a UPS or spring-return option is fitted; check the selected model"
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "PERCo ST-01, STD-01 Speed gate and double-sided section, Operation manual (English)",
+  "source_url": "https://www.perco.com/download/documentation/eng/ST-01_Operation_manual.pdf",
+  "verification_note": "One manufacturer only. Boon Edam and Gunnebo manuals were requested but the hosting sites returned 403/404, so their fire-alarm and power-loss behaviour is not verified. The FA input is a dry contact, so the FACP relay and its monitoring follow SPT-SI-01/02.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-SI-02",
+    "kind": "refines",
+    "note": "SI-01/SI-02 require the FACP control relay within 1 m of the controlled device and monitored wiring. TS-06 gives the speed gate side: a normally-closed dry contact that must be held open >= 2 s to trigger Fire Alarm mode."
+   },
+   {
+    "to_rule_code": "SPT-AC-03",
+    "kind": "agrees",
+    "note": "Same intent (release on fire alarm and on power loss); here release is by fail-safe NC input and unlocked panels on power loss."
+   }
+  ]
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-TS-07",
+  "rule_name": "Speed gate intrusion/tailgating detection and obstacle response",
+  "confidence": "spec",
+  "standard_reference": "PERCo ST-01 Operation manual, section 3 Technical specifications and 9.4.1 Emergency mode",
+  "jurisdiction_overlay": null,
+  "condition_text": "Specification of optical speed gates where anti-tailgating and user safety (panels closing on a person) are required.",
+  "value_limit": "ST-01: 14 upper-level and 28 lower-level built-in intrusion detectors; throughput up to 60 persons/min. If an obstacle blocks the panels, 3 rotation attempts are made at 3 s intervals, then Emergency mode lets the panels turn freely +/-90 deg with a local alarm. An Emergency signal is also raised if the passage zone is occupied for more than 30 s. Passage widths 650 / 900 / 1000 / 1200 mm by panel type.",
+  "calculation": null,
+  "exceptions": [
+   "Values are model-specific"
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "PERCo ST-01, STD-01 Speed gate and double-sided section, Operation manual (English)",
+  "source_url": "https://www.perco.com/download/documentation/eng/ST-01_Operation_manual.pdf",
+  "verification_note": "No published standard for tailgating-detection performance was found; EN 16005 / IEC 60839-11 performance clauses not opened. Treat as a specification template, not a code requirement.",
+  "relationships": []
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-VM-01",
+  "rule_name": "Do not photocopy or scan official ID documents of visitors unless required by law",
+  "confidence": "local",
+  "standard_reference": "PDPL Article 28; PDPL Implementing Regulation Article 31",
+  "jurisdiction_overlay": "Saudi Arabia - PDPL and its Implementing Regulation (SDAIA); applies to processing of personal data in the Kingdom",
+  "condition_text": "Visitor management kiosks, ID scanners and reception procedures that image or copy national ID, Iqama, passport or other documents issued by public entities.",
+  "value_limit": "Copying official documents where Data Subjects are identifiable is not permissible except where required by law or requested by a competent public authority (Law Art. 28). The Controller shall refrain from photographing or copying such documents except on request of a public Competent Authority or when required by Law, shall protect any such documents, and destroy them once the purpose ends unless a legal requirement to keep them exists (IR Art. 31).",
+  "calculation": null,
+  "exceptions": [
+   "A law or a competent public authority requires the copy (e.g. a sector regulator, HCIS or site security directive) - record the legal basis"
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Personal Data Protection Law (Royal Decree M/19 of 9/2/1443H, amended by M/148 of 5/9/1444H), SDAIA English translation V2 (April 2023); SDAIA: The Implementing Regulation of the Personal Data Protection Law (English, bundled with the Regulation on Personal Data Transfer outside the Kingdom)",
+  "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+  "verification_note": "English translations, not the authoritative Arabic. SDAIA consulted on amendments to the Implementing Regulation in Oct-Nov 2026; adoption status not checked. Whether industrial-site security directives (e.g. HCIS) supply the 'required by law' basis was not verified. Default the visitor system to capture only needed text fields, image capture off.",
+  "relationships": []
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-VM-02",
+  "rule_name": "Collect the minimum visitor data needed for the stated purpose",
+  "confidence": "local",
+  "standard_reference": "PDPL Article 11 (1)-(3); PDPL Implementing Regulation Article 19",
+  "jurisdiction_overlay": "Saudi Arabia - PDPL and its Implementing Regulation (SDAIA); applies to processing of personal data in the Kingdom",
+  "condition_text": "Design of visitor registration forms, pre-registration portals, kiosks and badge templates.",
+  "value_limit": "Content of personal data shall be appropriate and limited to the minimum amount necessary to achieve the purpose (Law 11(3)). Controller collects only data directly related to the purpose, determined by appropriate means including data maps linking each data item to a purpose, and retains the minimal personal data necessary (IR 19).",
+  "calculation": "Produce a data map: one row per visitor field (name, ID number, photo, host, vehicle, etc.) with the purpose it serves; delete fields with no purpose.",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Personal Data Protection Law (Royal Decree M/19 of 9/2/1443H, amended by M/148 of 5/9/1444H), SDAIA English translation V2 (April 2023); SDAIA: The Implementing Regulation of the Personal Data Protection Law (English, bundled with the Regulation on Personal Data Transfer outside the Kingdom)",
+  "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
+  "verification_note": "English translation; amendment status of the Implementing Regulation after the 2026 consultation not checked.",
+  "relationships": []
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-VM-03",
+  "rule_name": "Privacy notice at or before visitor data collection, including retention period",
+  "confidence": "local",
+  "standard_reference": "PDPL Article 12; PDPL Implementing Regulation Article 4(1)",
+  "jurisdiction_overlay": "Saudi Arabia - PDPL and its Implementing Regulation (SDAIA); applies to processing of personal data in the Kingdom",
+  "condition_text": "Any point where visitor data is collected directly from the visitor (kiosk screen, web pre-registration, reception form).",
+  "value_limit": "A privacy policy available before collection stating purpose, data collected, means of collection, processing, storage and destruction, and data subject rights (Law 12). Before or when collecting, inform the subject of: controller identity and contacts; DPO contacts where applicable; legal basis and specific purpose; the storage period or the criteria used to set it; rights and how to exercise them; how to withdraw consent; whether providing the data is mandatory or optional (IR 4(1)).",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Personal Data Protection Law (Royal Decree M/19 of 9/2/1443H, amended by M/148 of 5/9/1444H), SDAIA English translation V2 (April 2023); SDAIA: The Implementing Regulation of the Personal Data Protection Law (English, bundled with the Regulation on Personal Data Transfer outside the Kingdom)",
+  "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+  "verification_note": "IR Article 4 list read only to item (g); later items not transcribed. English translation.",
+  "relationships": []
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-VM-04",
+  "rule_name": "Automatic destruction of visitor records when purpose ends, including backups",
+  "confidence": "local",
+  "standard_reference": "PDPL Articles 11(4) and 18; PDPL Implementing Regulation Article 8",
+  "jurisdiction_overlay": "Saudi Arabia - PDPL and its Implementing Regulation (SDAIA); applies to processing of personal data in the Kingdom",
+  "condition_text": "Visitor management databases, badge-printer caches, kiosk logs, exported reports and their backups.",
+  "value_limit": "Destroy personal data without undue delay when no longer necessary for the purpose (Law 18(1), 11(4)); data may be kept after the purpose only if it cannot identify the subject (anonymised). Must be retained where a legal basis sets a specific period (destroy at the later of that period or purpose end) or where linked to a judicial case (Law 18(2)). When destroying, destroy all copies in the controller's systems including backups, and notify parties it was disclosed to (IR 8(2)).",
+  "calculation": "Configure a defined retention period per field in the visitor system with scheduled auto-purge or anonymisation; align backup retention so purged records age out of backups.",
+  "exceptions": [
+   "Legal retention requirement (e.g. security-incident investigation, sector regulator) - document the basis and period",
+   "Anonymised statistics (IR Art. 9: anonymised data is not personal data)"
+  ],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "Personal Data Protection Law (Royal Decree M/19 of 9/2/1443H, amended by M/148 of 5/9/1444H), SDAIA English translation V2 (April 2023); SDAIA: The Implementing Regulation of the Personal Data Protection Law (English, bundled with the Regulation on Personal Data Transfer outside the Kingdom)",
+  "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/Personal%20Data%20English%20V2-23April2023-%20Reviewed-.pdf",
+  "verification_note": "The PDPL sets no numeric retention period for visitor data; the period must come from the owner's policy or another law. No Saudi visitor-log retention period was found.",
+  "relationships": []
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-VM-05",
+  "rule_name": "Visitor system security per NCA controls and 72-hour breach notification",
+  "confidence": "local",
+  "standard_reference": "PDPL Articles 19-20; PDPL Implementing Regulation Articles 23 and 24",
+  "jurisdiction_overlay": "Saudi Arabia - PDPL and its Implementing Regulation (SDAIA); applies to processing of personal data in the Kingdom; NCA ECC-2:2024 where the entity is in scope",
+  "condition_text": "Visitor management servers, kiosks, cloud services and integrations holding visitor personal data.",
+  "value_limit": "Controller implements organisational, administrative and technical measures and complies with NCA controls, standards and rules (or recognised best practice where not obliged to follow NCA) (IR 23). Notify the Competent Authority within 72 hours of becoming aware of an incident that may harm personal data or the data subject, with the stated content; late information supplied as soon as possible with justification; keep copies of reports (IR 24).",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "SDAIA: The Implementing Regulation of the Personal Data Protection Law (English, bundled with the Regulation on Personal Data Transfer outside the Kingdom)",
+  "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+  "verification_note": "SDAIA's 2026 draft amendments reportedly remove the harm threshold for 72-hour notification (secondary reports); adoption not verified.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-NS-04",
+    "kind": "agrees",
+    "note": "NS-04 (ECC 2-12-3-5) keeps security event logs >= 12 months; the same ECC controls are what IR Art. 23 points to for securing the visitor system."
+   }
+  ]
+ },
+ {
+  "system_code": "acs",
+  "rule_code": "SPT-VM-06",
+  "rule_name": "Keep the visitor-processing record for the processing period plus 5 years",
+  "confidence": "local",
+  "standard_reference": "PDPL Implementing Regulation Article 33",
+  "jurisdiction_overlay": "Saudi Arabia - PDPL and its Implementing Regulation (SDAIA); applies to processing of personal data in the Kingdom",
+  "condition_text": "The owner/operator acting as Controller of the visitor management system (handover documentation).",
+  "value_limit": "Retain the written record of processing activities during processing plus five years from completion; record includes purposes, categories of data and subjects, retention periods for each category where possible, recipients, transfers outside the Kingdom and security measures.",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "SDAIA: The Implementing Regulation of the Personal Data Protection Law (English, bundled with the Regulation on Personal Data Transfer outside the Kingdom)",
+  "source_url": "https://sdaia.gov.sa/en/SDAIA/about/Documents/ImplementingRegulation.pdf",
+  "verification_note": "This is the record ABOUT processing, not the visitor data itself. Contractor role is to supply the inputs at handover; Controller obligation sits with the owner.",
+  "relationships": []
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-01",
+  "rule_name": "Virtualisation cluster sized N+1 (one host of spare capacity)",
+  "confidence": "spec",
+  "standard_reference": "Microsoft Failover Clustering team, 'Virtual Machine Density Flexibility in Windows Server 2008 R2 Failover Clustering' (Steven Ekren, 2010)",
+  "jurisdiction_overlay": null,
+  "condition_text": "Hyper-V/VMware clusters hosting ELV, BMS, VMS, ACS and integration servers where loss or maintenance of one host must not stop services.",
+  "value_limit": "No dedicated passive node required; all nodes can host VMs while the cluster keeps the equivalent of 1 node of capacity unallocated (total across all nodes), so VMs can be placed if a node fails or is taken out of membership (e.g. patching), avoiding memory over-commitment.",
+  "calculation": "Sum of VM memory (and CPU) demand <= usable capacity of (N - 1) hosts, using the largest host as the one removed. In vSphere use HA admission control (host failures cluster tolerates = 1).",
+  "exceptions": [
+   "Single-host edge deployments where the owner accepts downtime"
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Microsoft Tech Community - Failover Clustering blog (originally MSDN, 28 Jun 2010)",
+  "source_url": "https://techcommunity.microsoft.com/blog/failoverclustering/virtual-machine-density-flexibility-in-windows-server-2008-r2-failover-clusterin/371629",
+  "verification_note": "Windows Server 2008 R2-era vendor guidance. VMware vSphere 8 admission-control pages (techdocs.broadcom.com) were not readable (JavaScript site), so the vSphere percentage formula is not quoted. No standard mandates N+1; it is design practice.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-NW-09",
+    "kind": "agrees",
+    "note": "NW-09 (practice) asks for redundancy; VZ-01 gives the compute equivalent: one host's worth of spare capacity."
+   }
+  ]
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-02",
+  "rule_name": "Dedicated, firewalled management network for hypervisors",
+  "confidence": "code",
+  "standard_reference": "NIST SP 800-125 (2011) section 4.1 hypervisor recommendations; NIST SP 800-125A Rev.1 (2018) HY-SR-19 and HY-SR-20",
+  "jurisdiction_overlay": "NCA ECC-2:2024 2-5-3-1 segmentation applies in KSA (see SPT-NS-01); ECC does not name hypervisor management networks",
+  "condition_text": "Every hypervisor host and its management interfaces (vCenter/SCVMM, iDRAC/iLO, host management NICs).",
+  "value_limit": "Restrict administrative access to hypervisor management interfaces; protect management channels with a dedicated management network or authenticated and encrypted (FIPS 140-2 validated) communications (800-125). Allocate a dedicated physical NIC, or if not feasible a dedicated virtual network segment, for hypervisor management, with firewall rules defining the subnets allowed in (HY-SR-20). Administer all hypervisors centrally (EVMS) with enforced gold-standard configurations (HY-SR-19).",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "NIST SP 800-125 Guide to Security for Full Virtualization Technologies; NIST SP 800-125A Rev.1 Security Recommendations for Server-based Hypervisor Platforms",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125Ar1.pdf",
+  "verification_note": "NIST guidance ('should'), not a mandatory code in KSA. FIPS 140-2 reference is US-specific; in KSA cryptography follows NCA National Cryptographic Standards (not opened).",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-NS-01",
+    "kind": "refines",
+    "note": "NS-01 requires firewall segmentation (ECC 2-5-3-1). VZ-02 applies it to hypervisor management: own NIC or VLAN, firewall allow-list of admin subnets."
+   }
+  ]
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-03",
+  "rule_name": "Live migration on a dedicated, authenticated network segment",
+  "confidence": "code",
+  "standard_reference": "NIST SP 800-125A Rev.1 (2018) HY-SR-13",
+  "jurisdiction_overlay": null,
+  "condition_text": "Clusters using vMotion / Hyper-V Live Migration.",
+  "value_limit": "Use a secure authentication protocol; pass administrator credentials only to the destination host; migrate memory and processor state over a secure network connection; use a dedicated virtual network segment in both source and destination hosts for this traffic.",
+  "calculation": "Allow one migration VLAN/NIC pair per host in the network port count.",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "NIST SP 800-125A Rev.1 Security Recommendations for Server-based Hypervisor Platforms (June 2018)",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-125Ar1.pdf",
+  "verification_note": "Guidance, not KSA-mandated.",
+  "relationships": []
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-04",
+  "rule_name": "Hypervisor patching, tested before production (vendor-certified in OT)",
+  "confidence": "local",
+  "standard_reference": "NIST SP 800-125 section 4.1; NCA ECC-2:2024 2-3-3-3 and 2-10-3-4; NCA OTCC-1:2022 2-3-1-3 and 2-4-1-15",
+  "jurisdiction_overlay": "NCA ECC-2:2024 and OTCC-1:2022 (KSA)",
+  "condition_text": "Hypervisors, host firmware and management servers; OTCC clauses apply where the cluster hosts OT/ICS (BMS, SCADA, fire/ELV supervisory) workloads.",
+  "value_limit": "Install all hypervisor updates as released by the vendor; centralised patch management may be used (800-125). Patch management for systems, applications and devices (ECC 2-3-3-3), with integrity and effectiveness of updates verified in a non-production environment before applying (ECC 2-10-3-4). In OT: periodic patches per vendor guidance and change management (OTCC 2-3-1-3); patches for production assets certified by the vendor and tested in a separate environment first (OTCC 2-4-1-15).",
+  "calculation": "Include a test/staging host or nested lab in the BOQ where OTCC applies.",
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "NCA Essential Cybersecurity Controls ECC-2:2024 (English translation); NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English); NIST SP 800-125",
+  "source_url": "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+  "verification_note": "No patch interval (days) is given in ECC or OTCC for hypervisors; OTCC vulnerability-assessment intervals (3/6/12 months by level) appear in a table whose column mapping was not reliable in the text extract.",
+  "relationships": []
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-05",
+  "rule_name": "Do not mix OT/ELV and corporate VMs on one resource pool unless same security level",
+  "confidence": "code",
+  "standard_reference": "NIST SP 800-125 (2011) section 3.2 partitioning and isolation; NCA OTCC-1:2022 2-4-1-1, 2-4-1-9; NCA ECC-2:2024 4-2-3-2 (separation of virtual servers in hosting)",
+  "jurisdiction_overlay": "NCA OTCC-1:2022 / ECC-2:2024 (KSA)",
+  "condition_text": "Shared virtualisation platforms proposed to host both OT/ELV (BMS, ACS, VMS, fire graphics, SCADA) and corporate IT workloads.",
+  "value_limit": "Logical partitioning may share processors/RAM across guests in a pool of resources with the same security impact level categorisation; physical partitioning gives stronger security (800-125). OT/ICS must be segmented logically or physically from other networks and direct corporate-OT communication prevented (OTCC 2-4-1-1, 2-4-1-9). Hosting providers must separate the entity's environment, especially virtual servers, from others (ECC 4-2-3-2).",
+  "calculation": "Default: separate OT/ELV cluster (or at least separate hosts, vSwitches and physical uplinks per zone). Co-hosting needs a documented zone/conduit assessment.",
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "NIST SP 800-125; NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English); NCA Essential Cybersecurity Controls ECC-2:2024 (English translation)",
+  "source_url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-125.pdf",
+  "verification_note": "No source states outright 'OT VMs shall not share a hypervisor with IT VMs'; this rule is the combination of 800-125 same-impact-level pooling and OTCC segmentation. Engineer review required.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-NS-05",
+    "kind": "refines",
+    "note": "NS-05 requires OT segmentation and DMZ (OTCC 2-4-1). VZ-05 extends it to the virtual layer: separate pools/hosts/uplinks per security level."
+   },
+   {
+    "to_rule_code": "SPT-NS-08",
+    "kind": "agrees",
+    "note": "Co-hosting decisions belong in the IEC 62443-3-2 zone and conduit assessment required by NS-08."
+   }
+  ]
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-06",
+  "rule_name": "Backup scope, offline copy and recovery testing (ECC/OTCC)",
+  "confidence": "local",
+  "standard_reference": "NCA ECC-2:2024 2-9-3 (2.9.3.1-2.9.3.3); NCA OTCC-1:2022 2-8-1-1 to 2-8-1-4",
+  "jurisdiction_overlay": "NCA ECC-2:2024 and OTCC-1:2022 (KSA)",
+  "condition_text": "VM backups for ELV/BMS/OT servers and their controllers' configuration.",
+  "value_limit": "Backups cover critical technology and information assets; ability to recover quickly after incidents; periodic testing of backup recovery (ECC 2-9-3). In OT: backups of all OT/ICS assets stored in centralised and offline locations; critical configuration files and engineering files included; periodic backups per asset classification; access, storage and transfer of backups secured (OTCC 2-8-1).",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "NCA Essential Cybersecurity Controls ECC-2:2024 (English translation); NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English)",
+  "source_url": "https://www.nca.gov.sa/otcc_en.pdf",
+  "verification_note": "No backup frequency or retention number is given in either document.",
+  "relationships": []
+ },
+ {
+  "system_code": "servers_storage",
+  "rule_code": "SPT-VZ-07",
+  "rule_name": "3-2-1 backup copies with rollback of at least 7 days",
+  "confidence": "spec",
+  "standard_reference": "CISA 'Back Up Business Data' guidance (3-2-1 rule)",
+  "jurisdiction_overlay": null,
+  "condition_text": "Backup storage sizing for virtualised ELV/ICT platforms.",
+  "value_limit": "3 copies of important files; 2 different types of storage media; 1 copy stored off-site. Automate regular backups; protect backups (physical security, encryption, offline copies); test full and partial restores and confirm data can be rolled back at least seven days.",
+  "calculation": "Backup capacity >= protected data x retention points (>= 7 daily restore points) x copies, with one copy on a different medium and one off-site/offline.",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "CISA, Back Up Business Data (web page)",
+  "source_url": "https://www.cisa.gov/back-business-data",
+  "verification_note": "US agency guidance, not a KSA requirement; the 7-day rollback figure is from the same page. Sizing formula is SPT's derivation, not CISA's.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-VZ-06",
+    "kind": "refines",
+    "note": "VZ-06 (ECC/OTCC) requires offline backups and recovery testing without numbers; VZ-07 adds the 3-2-1 copy count and >= 7 days rollback."
+   }
+  ]
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-RM-01",
+  "rule_name": "No direct internet exposure of BMS/OT/ELV systems",
+  "confidence": "local",
+  "standard_reference": "NCA OTCC-1:2022 2-4-1-7, 2-4-1-9, 2-4-1-12; CISA/FBI/EPA/DOE OT fact sheet (May 2025)",
+  "jurisdiction_overlay": "NCA OTCC-1:2022 (KSA)",
+  "condition_text": "BMS head-ends, SCADA, fire alarm graphics, ACS/VMS servers, IoT gateways and dashboards that would be reachable from outside the site.",
+  "value_limit": "Direct exposure of remote authentication and access management services on external-facing hosts must be prevented (OTCC 2-4-1-7); no direct corporate-OT communication - route through a dedicated, hardened jump host/solution in the DMZ (2-4-1-9); dedicated gateways segment OT from corporate (2-4-1-12). CISA: remove OT connections to the public internet; identify public-facing assets and remove unintentional exposure.",
+  "calculation": "BOQ: DMZ firewall pair + jump host/remote access gateway; no port-forwards or public IPs on OT devices.",
+  "exceptions": [],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English); CISA/FBI/EPA/DOE fact sheet: Primary Mitigations to Reduce Cyber Threats to Operational Technology (TLP:CLEAR, 6 May 2025)",
+  "source_url": "https://www.nca.gov.sa/otcc_en.pdf",
+  "verification_note": "OTCC applies to entities NCA designates; for private commercial buildings it is practice, not law. CISA is US guidance.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-NS-05",
+    "kind": "agrees",
+    "note": "Same OTCC 2-4-1-9 DMZ/jump host requirement; RM-01 adds 2-4-1-7 (no externally exposed remote-auth services) and CISA's no-internet rule."
+   },
+   {
+    "to_rule_code": "SPT-SP-01",
+    "kind": "agrees",
+    "note": "Same OTCC segmentation/DMZ basis for SCADA/PLC."
+   }
+  ]
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-RM-02",
+  "rule_name": "Remote access only via secure gateway with MFA, time-limited, recorded",
+  "confidence": "local",
+  "standard_reference": "NCA OTCC-1:2022 2-2-1-7, 2-4-1-10, 2-11-1-6; NCA ECC-2:2024 2.2.3.2; CISA OT fact sheet (May 2025)",
+  "jurisdiction_overlay": "NCA ECC-2:2024 and OTCC-1:2022 (KSA)",
+  "condition_text": "Vendor/contractor or operator remote access to BMS, ELV, SCADA and integration platforms, including remote dashboards with control capability.",
+  "value_limit": "Remote access restricted and enabled only when necessary and justified, after risk assessment; through trusted multi-factor authenticated and encrypted channel, for a defined period, least privilege; sessions monitored and recorded (OTCC 2-2-1-7). DMZ remote access point not connected to OT unless needed; session MFA, recorded, time-limited (2-4-1-10). MFA required for remote access (ECC 2.2.3.2). CISA: private IP connection/VPN with phishing-resistant MFA; least-privilege remote access; disable dormant accounts.",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English); NCA Essential Cybersecurity Controls ECC-2:2024 (English translation); CISA/FBI/EPA/DOE fact sheet: Primary Mitigations to Reduce Cyber Threats to Operational Technology (TLP:CLEAR, 6 May 2025)",
+  "source_url": "https://www.nca.gov.sa/otcc_en.pdf",
+  "verification_note": "IEC 62443-3-3 SR 1.13 (access via untrusted networks) is named in the ISA table of contents but its text was not read (licensed).",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-SP-02",
+    "kind": "agrees",
+    "note": "Same OTCC 2-2-1-7/2-4-1-10/2-11-1-6 values; RM-02 adds ECC 2.2.3.2 for non-OT systems and CISA's phishing-resistant MFA."
+   }
+  ]
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-RM-03",
+  "rule_name": "Outsourced monitoring centres using remote access must be in KSA",
+  "confidence": "local",
+  "standard_reference": "NCA ECC-2:2024 4.1.3.2",
+  "jurisdiction_overlay": "NCA ECC-2:2024 (KSA)",
+  "condition_text": "Contracts where a third party provides monitoring and operations services by remote access (e.g. remote BMS/ELV monitoring, managed SOC/NOC) for an ECC-scope entity.",
+  "value_limit": "Cybersecurity managed service centres for monitoring and operations which use remote access shall be fully located in the Kingdom of Saudi Arabia; risk assessment and mitigation before signing (4.1.3.1).",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "NCA Essential Cybersecurity Controls ECC-2:2024 (English translation)",
+  "source_url": "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+  "verification_note": "Text says 'cybersecurity managed service centers'; whether a building-systems remote monitoring centre falls under it is an interpretation for the client's cybersecurity function.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-RM-04",
+  "rule_name": "Central time synchronisation to a trusted source for all servers and ELV/OT systems",
+  "confidence": "local",
+  "standard_reference": "NCA ECC-2:2024 2.3.3.4; NIST SP 800-125 section 4.1",
+  "jurisdiction_overlay": "NCA ECC-2:2024 (KSA)",
+  "condition_text": "Servers, hypervisors, NVRs/VMS, ACS controllers, BMS, fire alarm network graphics and historians whose events must correlate.",
+  "value_limit": "Centralised clock synchronisation with an accurate and trusted source, such as sources provided by SASO (ECC 2.3.3.4). Synchronise the virtualised infrastructure to a trusted authoritative time server (800-125).",
+  "calculation": "BOQ: site NTP servers (redundant pair) referenced to SASO or GNSS; NTP allowed through each zone conduit.",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "NCA Essential Cybersecurity Controls ECC-2:2024 (English translation); NIST SP 800-125",
+  "source_url": "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+  "verification_note": "No accuracy figure (ms) is stated. IEC 62443-3-3 SR 2.11 (timestamps) text not read.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-RM-05",
+  "rule_name": "Dashboards/historians fed from OT via DMZ and proxies, not direct",
+  "confidence": "local",
+  "standard_reference": "NCA OTCC-1:2022 2-4-1-11, 2-4-1-13, 2-4-1-6, 2-4-1-14",
+  "jurisdiction_overlay": "NCA OTCC-1:2022 (KSA)",
+  "condition_text": "Enterprise dashboards, reporting servers, energy/analytics platforms and historian replicas that read BMS/SCADA/ELV data.",
+  "value_limit": "Proxies must be employed between corporate and OT/ICS zones for all machine-to-machine traffic (2-4-1-11); any system that needs services from the corporate zone resides in a dedicated DMZ (2-4-1-13); connections between zones limited to the minimum (2-4-1-6); industrial protocols and ports limited to the minimum (2-4-1-14).",
+  "calculation": "Place the reporting/dashboard server or historian mirror in the DMZ; OT pushes outbound to it.",
+  "exceptions": [],
+  "severity": "critical_review",
+  "source_kind": "primary",
+  "source_title": "NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English)",
+  "source_url": "https://www.nca.gov.sa/otcc_en.pdf",
+  "verification_note": "'Historian mirror in DMZ' is SPT's design reading of 2-4-1-11/13, not wording from OTCC. Alarm-historian retention period: no source found.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-NS-05",
+    "kind": "refines",
+    "note": "NS-05 cites 2-4-1-11/12/13 generally; RM-05 applies them to dashboard and historian data flows."
+   }
+  ]
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-RM-06",
+  "rule_name": "Change default passwords on all remotely reachable OT/IoT devices before handover",
+  "confidence": "spec",
+  "standard_reference": "CISA/FBI/EPA/DOE fact sheet 'Primary Mitigations to Reduce Cyber Threats to OT' (May 2025) [CPG 2.A-2.C]; NCA OTCC-1:2022 2-2-1-8",
+  "jurisdiction_overlay": "NCA OTCC-1:2022 2-2-1-8 (secure and complex password standards) (KSA)",
+  "condition_text": "Controllers, gateways, cameras, NVRs, IoT edge devices and web HMIs commissioned by SPT.",
+  "value_limit": "Change default passwords immediately and use strong, unique passwords, especially on devices that can control OT systems or processes (CISA). Secure and complex password standards must be implemented (OTCC 2-2-1-8).",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "error",
+  "source_kind": "primary",
+  "source_title": "CISA/FBI/EPA/DOE fact sheet: Primary Mitigations to Reduce Cyber Threats to Operational Technology (TLP:CLEAR, 6 May 2025); NCA Operational Technology Cybersecurity Controls OTCC-1:2022 (English)",
+  "source_url": "https://www.cisa.gov/sites/default/files/2025-05/fact-sheet-primary-mitigations-to-reduce-cyber-threats-to-operational-technology-508c.pdf",
+  "verification_note": "No password length/complexity number is given in either source read.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-MQ-01",
+  "rule_name": "MQTT over TLS (port 8883); no plain 1883 across zones",
+  "confidence": "code",
+  "standard_reference": "OASIS MQTT v5.0 section 4.2 (non-normative port note), 5.4.5 and 5.4.12.3; NCA ECC-2:2024 2-8-3",
+  "jurisdiction_overlay": "NCA ECC-2:2024 2-8 cryptography (National Cryptographic Standards) (KSA)",
+  "condition_text": "Any MQTT link between field gateways/IoT devices and a broker, and broker-to-platform links, especially crossing a zone boundary or untrusted network.",
+  "value_limit": "TCP ports 8883 and 1883 are registered with IANA for MQTT TLS and non-TLS communication respectively (non-normative). TLS can provide encryption; avoid TLS cipher suites with NULL encryption (5.4.5). Secured transport profile: MQTT over TLS providing authentication, integrity and privacy (5.4.12.3). In KSA, cryptography shall follow NCA National Cryptographic Standards at the level suited to data sensitivity (ECC 2-8-3).",
+  "calculation": "Firewall rules: allow 8883/tcp (or 443 for MQTT over WebSocket/TLS) between defined zones only; block 1883 at zone boundaries.",
+  "exceptions": [
+   "Plain 1883 inside a single trusted zone or over a VPN may be accepted after risk assessment (MQTT 5.4.5 notes VPNs can provide privacy)"
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "OASIS Standard MQTT Version 5.0 (7 March 2019); NCA Essential Cybersecurity Controls ECC-2:2024 (English translation)",
+  "source_url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+  "verification_note": "The 8883 statement is a non-normative comment in the MQTT spec. MQTT v3.1.1 text was not opened (port assignment assumed identical but not verified). NCA National Cryptographic Standards (NCS-1:2020) not opened, so no TLS version/cipher list is given.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-MQ-02",
+  "rule_name": "Broker authentication and per-topic ACLs; restrict '#' wildcard",
+  "confidence": "code",
+  "standard_reference": "OASIS MQTT v5.0 sections 5.4.1, 5.4.2, 5.4.3, 5.4.7",
+  "jurisdiction_overlay": "NCA ECC-2:2024 2.2.3.3 least-privilege principle (KSA)",
+  "condition_text": "MQTT brokers used for BMS/IoT/ELV integration.",
+  "value_limit": "Clear-text, obfuscated or absent authentication can give rise to man-in-the-middle and replay attacks; TLS client certificates can authenticate clients (5.4.1). After authentication the server should check authorisation, including that the client may use its Client Identifier; provide access controls restricting which Topics a client may publish to and which Topic Filters it may subscribe to; consider limiting broad Topic Filters such as '#' (5.4.2). With basic authentication the client cannot authenticate the server; TLS certificates should be checked against the hostname (5.4.3, 5.4.7).",
+  "calculation": "Deliver an ACL matrix: one row per client ID with allowed publish topics and subscribe filters.",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "OASIS Standard MQTT Version 5.0 (7 March 2019)",
+  "source_url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+  "verification_note": "Spec language is 'should'; brokers differ in ACL syntax. Anonymous access is not explicitly forbidden by the spec.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-MQ-03",
+  "rule_name": "Choose MQTT QoS per message type",
+  "confidence": "code",
+  "standard_reference": "OASIS MQTT v5.0 sections 3.3.1.2 (Table 3-2) and 4.3.1-4.3.3",
+  "jurisdiction_overlay": null,
+  "condition_text": "Integration design (points list / topic map) for telemetry, alarms and commands carried over MQTT.",
+  "value_limit": "QoS 0 = at most once: no response, no retry; message arrives once or not at all. QoS 1 = at least once: acknowledged by PUBACK; duplicates possible. QoS 2 = exactly once: for use when neither loss nor duplication is acceptable; two-step acknowledgement with increased overhead. QoS value 3 (both bits set) is malformed.",
+  "calculation": "Topic map must state QoS for each topic; alarms/events that must not be lost need QoS >= 1 with duplicate-tolerant handling, or QoS 2.",
+  "exceptions": [
+   "Sparkplug B fixes QoS per message type (see SPT-MQ-06)"
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "OASIS Standard MQTT Version 5.0 (7 March 2019)",
+  "source_url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+  "verification_note": "The QoS definitions are normative; the assignment of alarms to QoS >= 1 is SPT design guidance derived from them, not spec text.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-MQ-04",
+  "rule_name": "Retained messages for last-known state only; clear with zero-byte payload",
+  "confidence": "code",
+  "standard_reference": "OASIS MQTT v5.0 section 3.3.1.3 [MQTT-3.3.1-5 to -8]",
+  "jurisdiction_overlay": null,
+  "condition_text": "Topics published with the RETAIN flag (status, setpoints, availability).",
+  "value_limit": "RETAIN=1: server replaces any existing retained message for the topic and stores it for future subscribers. A retained publish with a zero-byte payload removes the retained message and is not itself stored. RETAIN=0: server neither stores nor removes the retained message.",
+  "calculation": "Commissioning/decommissioning checklist: publish zero-byte retained messages to clear topics of removed devices.",
+  "exceptions": [
+   "Sparkplug B data and command messages must not be retained (SPT-MQ-06)"
+  ],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "OASIS Standard MQTT Version 5.0 (7 March 2019)",
+  "source_url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+  "verification_note": "'Do not retain commands' is SPT practice consistent with Sparkplug NCMD retain=false; MQTT itself does not forbid it.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-MQ-05",
+  "rule_name": "Non-zero Keep Alive and Will message to supervise IoT gateways",
+  "confidence": "code",
+  "standard_reference": "OASIS MQTT v5.0 section 3.1.2.10 Keep Alive and section 1.2 Terminology (Will Message)",
+  "jurisdiction_overlay": null,
+  "condition_text": "Field gateways and edge devices whose communication loss must be detected by the platform (comms-fail alarm).",
+  "value_limit": "Keep Alive is a two-byte value in seconds; if no packet arrives within one and a half times the Keep Alive period the server must close the connection as if the network had failed. Keep Alive 0 turns the mechanism off. Typical values are a few minutes (non-normative); maximum 65,535 s (18 h 12 min 15 s). A Will Message is published by the server when the connection is not closed normally.",
+  "calculation": "Comms-fail detection time = 1.5 x Keep Alive; set Keep Alive so 1.5 x KA meets the project's comms-fail alarm time.",
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "OASIS Standard MQTT Version 5.0 (7 March 2019)",
+  "source_url": "https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html",
+  "verification_note": "No standard gives a required comms-fail time for building systems; take it from the client spec.",
+  "relationships": []
+ },
+ {
+  "system_code": "system_integration",
+  "rule_code": "SPT-MQ-06",
+  "rule_name": "Sparkplug B QoS/retain settings and birth/death certificates",
+  "confidence": "code",
+  "standard_reference": "Eclipse Sparkplug 3.0.0 (2022-11-16): tck-id-payloads-nbirth-qos/-retain, -ndata-qos/-retain, -ddata-qos, -ncmd-qos/-retain, -ndeath-will-message(-qos, -retain), tck-id-host-topic-phid-birth/death-qos/-retain",
+  "jurisdiction_overlay": null,
+  "condition_text": "Integrations that specify Sparkplug B (spBv1.0 namespace) between edge nodes and SCADA/host applications.",
+  "value_limit": "NBIRTH, NDATA, DDATA, NCMD: MQTT QoS 0, retain false. NDEATH: registered as the Will Message in CONNECT with Will QoS 1 and Will retain false, carrying the same bdSeq as the NBIRTH. Host application STATE birth and death (spBv1.0/STATE/<host_id>): QoS 1, retain true, JSON payload {online, timestamp}. NDATA only after NBIRTH/DBIRTH published.",
+  "calculation": null,
+  "exceptions": [],
+  "severity": "warning",
+  "source_kind": "primary",
+  "source_title": "Eclipse Sparkplug Specification Version 3.0.0 (2022-11-16)",
+  "source_url": "https://sparkplug.eclipse.org/specification/version/3.0/documents/sparkplug-specification-3.0.0.pdf",
+  "verification_note": "Sparkplug 3.0 has no normative security statements (section 1.7); security comes from MQTT/TLS (SPT-MQ-01/02). Sparkplug 2.2 (older) differs on STATE topic/payload. ISO/IEC adoption of Sparkplug not checked.",
+  "relationships": [
+   {
+    "to_rule_code": "SPT-MQ-03",
+    "kind": "refines",
+    "note": "MQ-03 leaves QoS to design; Sparkplug fixes data/command at QoS 0 and death/state certificates at QoS 1."
+   }
+  ]
+ }
+]
